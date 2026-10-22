@@ -14,10 +14,10 @@ export function TarjetaGo() {
   const valor = bateria(s.semana);
   const vinieron = s.crew.filter((m) => m.vino).length;
   return (
-    <Link href="/go" className="block rounded-3xl bg-go p-5 text-white shadow-[0_18px_40px_-18px_rgba(10,37,67,.7)]">
+    <Link href="/go" className="block rounded-3xl bg-go-grad p-5 text-white shadow-[0_18px_40px_-18px_rgba(10,37,67,.7)] ring-1 ring-white/30">
       <div className="flex items-center justify-between">
         <MarcaGo className="text-[19px] text-white" />
-        <span className="text-[12.5px] text-white/60">Semana {s.semanaNum}</span>
+        <span className="text-[12.5px] text-white/80">Semana {s.semanaNum}</span>
       </div>
       <div className="mt-4 flex items-end gap-3">
         <div className="flex-1">
@@ -25,7 +25,7 @@ export function TarjetaGo() {
         </div>
         <NumeroBateria valor={valor} className="text-[40px] text-go-yellow" />
       </div>
-      <p className="mt-1 text-[12.5px] text-white/60">Batería de la semana · se vacía el lunes</p>
+      <p className="mt-1 text-[12.5px] text-white/80">Batería de la semana · se vacía el lunes</p>
       <div className="mt-4 flex items-center gap-3 whitespace-nowrap border-t border-white/10 pt-4 text-[13.5px]">
         <span className="flex items-center gap-1.5">
           <Zap className="size-4 text-go-yellow" fill="currentColor" strokeWidth={0} />
@@ -36,7 +36,7 @@ export function TarjetaGo() {
           <AvataresCrew crew={s.crew} size={22} />
           {vinieron}/{s.crew.length} esta semana
         </span>
-        <ChevronRight className="ml-auto size-5 text-white/50" />
+        <ChevronRight className="ml-auto size-5 text-white/75" />
       </div>
     </Link>
   );
@@ -69,7 +69,7 @@ export function FilaRecompensa({ r }: { r: Recompensa }) {
       href={`/go/recompensas?id=${r.id}`}
       className={`flex items-center gap-3 rounded-2xl border p-3.5 ${r.canjeada ? "border-line opacity-55" : "border-sun bg-sun-soft"}`}
     >
-      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-go text-go-yellow">
+      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-go-grad text-go-yellow">
         <Icono className="size-5" />
       </span>
       <span className="min-w-0 flex-1">

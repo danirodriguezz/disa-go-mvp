@@ -26,9 +26,9 @@ export default function Repostando() {
   const cantidad = electrico ? (importe / total) * 28 : importe / PRECIO_LITRO[s.vehiculo?.energia ?? "Gasolina 95"];
 
   return (
-    <div className="flex min-h-full flex-col bg-go text-white">
+    <div className="flex min-h-full flex-col bg-go-grad text-white">
       <div className="px-6 pt-8">
-        <p className="text-[14px] text-white/60">
+        <p className="text-[14px] text-white/80">
           {electrico ? "DISA Chil · Cargador 2" : `DISA Alcaravaneras · Surtidor ${s.surtidor}`}
         </p>
         <p className="mt-1 flex items-center gap-2 text-[18px] font-bold">
@@ -39,12 +39,12 @@ export default function Repostando() {
 
       {/* El totem de precios del surtidor */}
       <div className="mx-6 mt-8 rounded-3xl border border-white/10 bg-black/25 p-6" aria-live="polite">
-        <p className="text-[13px] text-white/50">Importe</p>
+        <p className="text-[13px] text-white/75">Importe</p>
         <p className="font-display text-[68px] font-extrabold italic leading-none tabular-nums text-go-yellow">
           {eur(importe)}
         </p>
         <div className="mt-5 flex justify-between border-t border-white/10 pt-4 text-[15px]">
-          <span className="text-white/60">{electrico ? "Energía" : "Litros"}</span>
+          <span className="text-white/80">{electrico ? "Energía" : "Litros"}</span>
           <span className="font-display text-[24px] font-bold italic tabular-nums">
             {cantidad.toLocaleString("es-ES", { maximumFractionDigits: 2, minimumFractionDigits: 2 })}{" "}
             {electrico ? "kWh" : "L"}
@@ -55,7 +55,7 @@ export default function Repostando() {
         </div>
       </div>
 
-      <p className="mx-6 mt-6 text-[14px] leading-relaxed text-white/65">
+      <p className="mx-6 mt-6 text-[14px] leading-relaxed text-white/80">
         Cuando termines, cuelga la manguera y vete. El pago se hace solo desde la app.
       </p>
 

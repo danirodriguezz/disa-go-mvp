@@ -116,12 +116,12 @@ function Recompensas() {
       <Barra titulo="Recompensas" tono="go" atras="/go" />
 
       {llena && !s.semanalElegida ? (
-        <section className="bg-go px-5 pb-7 pt-3 text-white">
+        <section className="bg-go-grad px-5 pb-7 pt-3 text-white">
           <p className="flex items-center gap-2 text-[14px] text-go-yellow">
             <Gift className="size-4" /> Batería llena
           </p>
           <h1 className="mt-1 font-display text-[36px] font-extrabold italic leading-none">Elige tu recompensa</h1>
-          <p className="mt-2 text-[14px] text-white/70">Pensadas para ti según tus visitas. Caduca a los 14 días.</p>
+          <p className="mt-2 text-[14px] text-white/85">Pensadas para ti según tus visitas. Caduca a los 14 días.</p>
 
           <div className="mt-5 space-y-2.5" role="radiogroup" aria-label="Recompensas de la semana">
             {opciones.map((o) => {
@@ -134,7 +134,7 @@ function Recompensas() {
                   aria-checked={activa}
                   onClick={() => setEleccion(o.id)}
                   className={`flex w-full items-center gap-3 rounded-2xl p-4 text-left transition ${
-                    activa ? "bg-go-yellow text-go" : "bg-white/8 text-white"
+                    activa ? "bg-go-yellow text-go" : "bg-white/12 text-white"
                   }`}
                 >
                   <Icono className="size-6 shrink-0" />
@@ -142,16 +142,16 @@ function Recompensas() {
                     <span className="flex items-center gap-2 font-bold">
                       {o.titulo}
                       {o.paraTi && (
-                        <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] ${activa ? "bg-go text-go-yellow" : "bg-go-yellow text-go"}`}>
+                        <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] ${activa ? "bg-go-grad text-go-yellow" : "bg-go-yellow text-go"}`}>
                           Para ti
                         </span>
                       )}
                     </span>
-                    <span className={`block text-[13px] ${activa ? "text-go/80" : "text-white/65"}`}>{o.detalle}</span>
+                    <span className={`block text-[13px] ${activa ? "text-go/80" : "text-white/80"}`}>{o.detalle}</span>
                   </span>
                   <span
                     className={`grid size-6 shrink-0 place-items-center rounded-full border-2 ${
-                      activa ? "border-go bg-go text-go-yellow" : "border-white/40"
+                      activa ? "border-go bg-go-grad text-go-yellow" : "border-white/40"
                     }`}
                   >
                     {activa && <Check className="size-3.5" strokeWidth={4} />}
@@ -163,31 +163,31 @@ function Recompensas() {
           <Boton className="mt-5" disabled={!eleccion} onClick={() => eleccion && s.elegirRecompensa(eleccion)}>
             Elegir
           </Boton>
-          <p className="mt-4 text-center text-[13.5px] text-white/70">
+          <p className="mt-4 text-center text-[13.5px] text-white/85">
             Este mes has ahorrado <strong className="text-go-yellow">{eur(s.ahorroMes)}</strong>
           </p>
         </section>
       ) : (
-        <section className="bg-go px-5 pb-7 pt-3 text-white">
+        <section className="bg-go-grad px-5 pb-7 pt-3 text-white">
           {s.semanalElegida ? (
             <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
               <p className="flex items-center gap-2 text-[14px] text-go-yellow">
                 <Check className="size-4" strokeWidth={3} /> Recompensa de la semana elegida
               </p>
-              <p className="mt-2 text-[15px] text-white/75">
+              <p className="mt-2 text-[15px] text-white/85">
                 La próxima se desbloquea cuando vuelvas a llenar la batería. El lunes empieza de cero.
               </p>
             </motion.div>
           ) : (
             <>
-              <p className="text-[14px] text-white/70">Tu batería está al</p>
+              <p className="text-[14px] text-white/85">Tu batería está al</p>
               <NumeroBateria valor={valor} className="text-[56px] text-go-yellow" />
-              <p className="mt-1 text-[15px] text-white/75">
+              <p className="mt-1 text-[15px] text-white/85">
                 Te falta un {Math.round(100 - valor)} % para desbloquear tu recompensa de la semana.
               </p>
             </>
           )}
-          <p className="mt-4 text-[13.5px] text-white/60">
+          <p className="mt-4 text-[13.5px] text-white/80">
             Este mes has ahorrado <strong className="text-go-yellow">{eur(s.ahorroMes)}</strong>
           </p>
         </section>

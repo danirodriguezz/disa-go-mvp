@@ -46,7 +46,7 @@ export default function DemoPanel({ conNav }: { conNav: boolean }) {
       <button
         onClick={() => setAbierto(true)}
         aria-label="Abrir panel de demo"
-        className={`absolute z-40 grid size-10 place-items-center rounded-full bg-go/90 text-go-yellow shadow-lg backdrop-blur ${conNav ? "bottom-[84px] left-3" : "right-3 top-2"}`}
+        className={`absolute z-40 grid size-10 place-items-center rounded-full bg-narra/90 text-go-yellow shadow-lg backdrop-blur ${conNav ? "bottom-[84px] left-3" : "right-3 top-2"}`}
       >
         <Clapperboard className="size-5" />
       </button>
@@ -81,7 +81,7 @@ export default function DemoPanel({ conNav }: { conNav: boolean }) {
                   setAbierto(false);
                   empezar();
                 }}
-                className="mt-4 w-full rounded-2xl bg-go p-4 text-left text-white"
+                className="mt-4 w-full rounded-2xl bg-narra p-4 text-left text-white"
               >
                 <span className="block font-bold">Vivir el año de Lucía</span>
                 <span className="text-sm text-white/70">Recorrido guiado de 2 minutos</span>

@@ -18,9 +18,12 @@
   --color-ink: #1b1f27;
   --color-mute: #5d6878;
 
-  --color-go: #0a2543;
-  --color-go-2: #13335a;
-  --color-go-3: #1f4675;
+  /* DISA GO: azul claro de la familia de la app (antes azul marino) */
+  --color-go: #0864bf;
+  --color-go-2: #0756a6;
+  --color-go-3: #2a8ddc;
+  /* Narración de la demo (historia guiada y panel): no es parte de la app */
+  --color-narra: #0a2543;
   --color-go-yellow: #fdc528;
   --color-ok: #23955a;
 
@@ -60,4 +63,10 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Superficies grandes de DISA GO: degradado suave, como la pantalla de carga de la app */
+@utility bg-go-grad {
+  background-color: var(--color-go);
+  background-image: linear-gradient(160deg, var(--color-go) 0%, var(--color-go) 35%, var(--color-go-3) 140%);
 }

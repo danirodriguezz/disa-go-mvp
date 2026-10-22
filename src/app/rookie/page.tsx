@@ -21,8 +21,8 @@ export default function Rookie() {
 
       <AnimatePresence mode="wait">
         {fase === "escanear" ? (
-          <motion.div key="scan" exit={{ opacity: 0 }} className="flex flex-1 flex-col bg-go px-6 pb-8 text-white">
-            <p className="mt-4 text-[15px] text-white/75">
+          <motion.div key="scan" exit={{ opacity: 0 }} className="flex flex-1 flex-col bg-go-grad px-6 pb-8 text-white">
+            <p className="mt-4 text-[15px] text-white/85">
               ¿Acabas de aprobar? Escanea el QR de tu autoescuela para activar tu pack de bienvenida.
             </p>
             <button
@@ -33,7 +33,7 @@ export default function Rookie() {
               {/* QR de ejemplo de una autoescuela */}
               <div className="grid size-36 grid-cols-7 gap-1 rounded-xl bg-white p-3" aria-hidden>
                 {Array.from({ length: 49 }, (_, i) => (
-                  <span key={i} className={`${[0, 1, 2, 4, 6, 7, 9, 13, 14, 15, 16, 20, 22, 24, 28, 31, 33, 35, 36, 37, 39, 42, 44, 45, 48].includes(i) ? "bg-go" : ""}`} />
+                  <span key={i} className={`${[0, 1, 2, 4, 6, 7, 9, 13, 14, 15, 16, 20, 22, 24, 28, 31, 33, 35, 36, 37, 39, 42, 44, 45, 48].includes(i) ? "bg-go-grad" : ""}`} />
                 ))}
               </div>
               {["left-4 top-4 border-l-4 border-t-4", "right-4 top-4 border-r-4 border-t-4", "left-4 bottom-4 border-b-4 border-l-4", "right-4 bottom-4 border-b-4 border-r-4"].map((c) => (
@@ -47,7 +47,7 @@ export default function Rookie() {
                 />
               )}
             </button>
-            <p className="mt-4 text-center text-[13px] text-white/60">Autoescuela de Las Palmas · código de alianza</p>
+            <p className="mt-4 text-center text-[13px] text-white/80">Autoescuela de Las Palmas · código de alianza</p>
             <div className="mt-auto pt-6">
               <Boton onClick={() => setFase("pack")}>Escanear</Boton>
             </div>

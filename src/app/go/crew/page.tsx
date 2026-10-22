@@ -28,15 +28,15 @@ export default function Crew() {
     <div className="min-h-full bg-paper pb-8">
       <Barra titulo={s.crewNombre} tono="go" atras="/go" />
 
-      <section className="bg-go px-5 pb-7 pt-2 text-white">
-        <p className="text-[14px] text-white/70">Esta semana</p>
+      <section className="bg-go-grad px-5 pb-7 pt-2 text-white">
+        <p className="text-[14px] text-white/85">Esta semana</p>
         <p className="font-display text-[64px] font-extrabold italic leading-none">
           <span className="text-go-yellow">{vinieron}</span> de {s.crew.length}
         </p>
 
         <ul className="mt-5 space-y-2">
           {s.crew.map((m) => (
-            <li key={m.id} className="flex items-center gap-3 rounded-2xl bg-white/6 p-3">
+            <li key={m.id} className="flex items-center gap-3 rounded-2xl bg-white/12 p-3">
               <span className="relative">
                 <Inicial nombre={m.nombre} color={m.color} size={42} />
                 <AnimatePresence>
@@ -53,7 +53,7 @@ export default function Crew() {
               </span>
               <div className="min-w-0 flex-1">
                 <p className="font-bold">{m.yo ? `${m.nombre} (tú)` : m.nombre}</p>
-                <p className="text-[12.5px] text-white/60">
+                <p className="text-[12.5px] text-white/80">
                   {m.vino ? "Ha pasado esta semana" : "Aún no ha pasado"} · racha de {m.racha}
                 </p>
               </div>
@@ -154,7 +154,7 @@ function CrewATope({ crew, miBateria }: { crew: Miembro[]; miBateria: number }) 
   const aTope = faltan.length === 0;
 
   return (
-    <section id="crew-a-tope" className="mx-5 mt-4 scroll-mt-[68px] rounded-3xl bg-go p-5 text-white">
+    <section id="crew-a-tope" className="mx-5 mt-4 scroll-mt-[68px] rounded-3xl bg-go-grad p-5 text-white">
       <p className="text-[13px] font-bold text-go-yellow">Meta 2 · Crew a tope</p>
       <p className="mt-1 text-[16px] font-bold">Que todos llenéis la batería esta semana</p>
 
@@ -184,7 +184,7 @@ function CrewATope({ crew, miBateria }: { crew: Miembro[]; miBateria: number }) 
       </div>
 
       <div
-        className={`mt-4 flex items-center gap-3 rounded-2xl p-4 ${aTope ? "bg-go-yellow text-go" : "bg-white/8"}`}
+        className={`mt-4 flex items-center gap-3 rounded-2xl p-4 ${aTope ? "bg-go-yellow text-go" : "bg-white/12"}`}
       >
         <Ticket className="size-6 shrink-0" />
         <div>
@@ -193,7 +193,7 @@ function CrewATope({ crew, miBateria }: { crew: Miembro[]; miBateria: number }) 
         </div>
       </div>
 
-      <p className="mt-3 flex items-start gap-1.5 text-[13px] text-white/70">
+      <p className="mt-3 flex items-start gap-1.5 text-[13px] text-white/85">
         <Zap className="mt-0.5 size-3.5 shrink-0 text-go-yellow" fill="currentColor" strokeWidth={0} />
         {aTope
           ? "Plan con un partner local para toda la Crew. Se suma a la meta 1 y a vuestras recompensas individuales."

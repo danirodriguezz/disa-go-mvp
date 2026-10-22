@@ -101,7 +101,7 @@ export default function PagoCompletado() {
       </div>
 
       {/* Lo nuevo: el pago está conectado con la batería */}
-      <div className="mx-5 mt-4 rounded-3xl bg-go p-5 text-white">
+      <div className="mx-5 mt-4 rounded-3xl bg-go-grad p-5 text-white">
         <div className="flex items-baseline justify-between">
           <p className="font-bold">Tu batería de la semana</p>
           <NumeroBateria valor={valor} className="text-[34px] text-go-yellow" />
@@ -109,7 +109,7 @@ export default function PagoCompletado() {
         <div className="mt-3">
           <Bateria semana={s.semana} size="md" />
         </div>
-        <p className="mt-2 text-[13px] text-white/70">{desglose}</p>
+        <p className="mt-2 text-[13px] text-white/85">{desglose}</p>
         {llena && (
           <BotonLink href="/go/recompensas" className="mt-4">
             <Gift className="size-5" /> Batería llena: elige tu recompensa

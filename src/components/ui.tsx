@@ -17,7 +17,7 @@ const TONOS: Record<Tono, string> = {
 };
 
 const base =
-  "inline-flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-[15px] font-bold transition active:scale-[.98] disabled:opacity-40 disabled:pointer-events-none";
+  "inline-flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-[15px] font-bold transition active:scale-[.98] disabled:pointer-events-none disabled:border-transparent disabled:bg-[#c3d3e3] disabled:text-white";
 
 export function Boton({ tono = "sun", className = "", ...p }: ComponentProps<"button"> & { tono?: Tono }) {
   return <button className={`${base} ${TONOS[tono]} ${className}`} {...p} />;

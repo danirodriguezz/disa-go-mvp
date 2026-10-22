@@ -19,7 +19,7 @@ export default function MiAno() {
   ];
 
   return (
-    <div className="min-h-full bg-go pb-10 text-white">
+    <div className="min-h-full bg-go-grad pb-10 text-white">
       <Barra titulo="Mi año" tono="go" atras="/go" />
 
       <section className="px-6 pt-4">
@@ -40,20 +40,20 @@ export default function MiAno() {
             <>Tu año hasta ahora</>
           )}
         </motion.h1>
-        {completo && <p className="mt-3 text-[15px] text-white/70">Insignia Año completo desbloqueada.</p>}
+        {completo && <p className="mt-3 text-[15px] text-white/85">Insignia Año completo desbloqueada.</p>}
       </section>
 
-      <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden border-y border-white/10 bg-white/10">
+      <dl className="mt-8 grid grid-cols-2 border-y border-white/20">
         {datos.map((d, i) => (
           <motion.div
             key={d.t}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 + i * 0.12 }}
-            className="bg-go px-6 py-5"
+            className="border-white/20 px-6 py-5 odd:border-r [&:nth-child(-n+2)]:border-b"
           >
             <dd className="font-display text-[48px] font-extrabold italic leading-none text-go-yellow tabular-nums">{d.n}</dd>
-            <dt className="mt-1 text-[13.5px] text-white/70">{d.t}</dt>
+            <dt className="mt-1 text-[13.5px] text-white/85">{d.t}</dt>
           </motion.div>
         ))}
       </dl>
@@ -64,7 +64,7 @@ export default function MiAno() {
           {HITOS_RACHA.map((h) => {
             const ok = s.racha >= h.semanas;
             return (
-              <li key={h.semanas} className={`rounded-2xl p-3 text-center ${ok ? "bg-go-yellow text-go" : "bg-white/8 text-white/50"}`}>
+              <li key={h.semanas} className={`rounded-2xl p-3 text-center ${ok ? "bg-go-yellow text-go" : "bg-white/12 text-white/75"}`}>
                 <p className="font-display text-[26px] font-extrabold italic leading-none">{h.semanas}</p>
                 <p className="mt-1 text-[11px] leading-tight">{h.titulo}</p>
                 {ok && <Check className="mx-auto mt-1 size-4" strokeWidth={3} />}

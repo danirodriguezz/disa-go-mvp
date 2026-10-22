@@ -65,7 +65,7 @@ export default function StoryBar() {
   const actoIdx = ACTOS.indexOf(p.acto);
 
   return (
-    <section aria-label="Historia guiada" className="relative z-40 shrink-0 bg-go px-4 pb-3 pt-3 text-white">
+    <section aria-label="Historia guiada" className="relative z-40 shrink-0 bg-narra px-4 pb-3 pt-3 text-white">
       <div className="flex items-center gap-2">
         <ol className="flex flex-1 gap-1" aria-label="Actos">
           {ACTOS.map((a, i) => (

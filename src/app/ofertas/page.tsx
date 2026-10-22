@@ -29,7 +29,7 @@ export default function Ofertas() {
 
       <div className="mt-4 space-y-3 px-5">
         <article className="overflow-hidden rounded-2xl border-2 border-go">
-          <p className="bg-go px-4 py-1.5 text-[12.5px] font-bold text-go-yellow">Elegida para ti · DISA GO</p>
+          <p className="bg-go-grad px-4 py-1.5 text-[12.5px] font-bold text-go-yellow">Elegida para ti · DISA GO</p>
           <div className="p-4">
             <p className="text-[18px] font-bold text-go">{mision.titulo}</p>
             <p className="mt-1 text-[14px] text-mute">{mision.detalle}. Suma batería esta semana.</p>

@@ -16,7 +16,7 @@ export default function Chat() {
         <Inicial nombre="Marta" color="#005ba9" size={38} />
         <div className="flex-1">
           <p className="font-bold leading-tight">Marta</p>
-          <p className="text-[12px] text-white/75">en línea</p>
+          <p className="text-[12px] text-white/85">en línea</p>
         </div>
         <Video className="size-5" aria-hidden />
         <Phone className="size-5" aria-hidden />
@@ -33,14 +33,14 @@ export default function Chat() {
           transition={{ delay: 0.6, type: "spring", damping: 20 }}
           className={`${burbuja} self-start bg-white p-1.5`}
         >
-          <Link href="/invite/marta" className="block overflow-hidden rounded-xl bg-go text-white">
+          <Link href="/invite/marta" className="block overflow-hidden rounded-xl bg-go-grad text-white">
             <div className="flex items-center gap-3 p-3">
               <span className="grid size-11 place-items-center rounded-full bg-go-yellow text-go">
                 <Zap className="size-6" fill="currentColor" strokeWidth={0} />
               </span>
               <div>
                 <p className="font-display text-[19px] font-bold italic leading-none">Únete a mi Crew</p>
-                <p className="mt-1 text-[12.5px] text-white/75">DISA GO · Mi Energía DISA</p>
+                <p className="mt-1 text-[12.5px] text-white/85">DISA GO · Mi Energía DISA</p>
               </div>
             </div>
           </Link>

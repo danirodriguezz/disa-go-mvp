@@ -29,7 +29,7 @@ export default function AvisoBateria() {
         <motion.div
           key={evento.id}
           role="status"
-          className="absolute inset-x-3 bottom-[80px] z-50 rounded-2xl bg-go p-4 text-white shadow-2xl ring-1 ring-white/20"
+          className="absolute inset-x-3 bottom-[80px] z-50 rounded-2xl bg-go-grad p-4 text-white shadow-2xl ring-1 ring-white/20"
           initial={{ y: 40, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 40, opacity: 0 }}
@@ -41,7 +41,7 @@ export default function AvisoBateria() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="font-bold">{evento.titulo}</p>
-              <p className="text-[13px] text-white/75">
+              <p className="text-[13px] text-white/85">
                 {r.sumados.length > 0
                   ? r.sumados.map((k) => `${SERVICIOS[k].label} +${pct(SERVICIOS[k].valor)} %`).join(" · ")
                   : "Ya sumó esta semana. Sigue contando para tu racha y tu Crew."}

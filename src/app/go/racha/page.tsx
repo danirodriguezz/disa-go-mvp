@@ -16,7 +16,7 @@ export default function Racha() {
     <div className="min-h-full bg-paper pb-8">
       <Barra titulo="Racha DISA" tono="go" atras="/go" />
 
-      <section className="bg-go px-5 pb-8 pt-4 text-center text-white">
+      <section className="bg-go-grad px-5 pb-8 pt-4 text-center text-white">
         <motion.span
           initial={{ scale: 0.6, rotate: -12 }}
           animate={{ scale: 1, rotate: 0 }}
@@ -26,7 +26,7 @@ export default function Racha() {
           <Zap className="size-12" fill="currentColor" strokeWidth={0} />
         </motion.span>
         <p className="mt-4 font-display text-[64px] font-extrabold italic leading-none">{s.racha}</p>
-        <p className="text-[15px] text-white/75">{s.racha === 1 ? "semana seguida" : "semanas seguidas"} volviendo a DISA</p>
+        <p className="text-[15px] text-white/85">{s.racha === 1 ? "semana seguida" : "semanas seguidas"} volviendo a DISA</p>
 
         {/* Últimas semanas */}
         <ol className="mx-auto mt-6 flex max-w-[300px] justify-center gap-1.5" aria-label="Últimas semanas">
@@ -55,7 +55,7 @@ export default function Racha() {
               <li key={h.semanas} className="flex items-center gap-3">
                 <span
                   className={`grid size-11 shrink-0 place-items-center rounded-full font-display text-[18px] font-extrabold italic ${
-                    ok ? "bg-go text-go-yellow" : "bg-paper text-mute"
+                    ok ? "bg-go-grad text-go-yellow" : "bg-paper text-mute"
                   }`}
                 >
                   {h.semanas}

@@ -32,7 +32,7 @@ export default function Bateria({
   return (
     <div className="flex items-center gap-1" role="img" aria-label={`Batería semanal al ${pct(valor)} %`}>
       <div className={`relative flex-1 ${alto} ${radio} border-[3px] border-white/85 p-[4px]`}>
-        <div className={`relative flex h-full w-full overflow-hidden ${size === "sm" ? "rounded-[5px]" : "rounded-xl"} bg-white/8`}>
+        <div className={`relative flex h-full w-full overflow-hidden ${size === "sm" ? "rounded-[5px]" : "rounded-xl"} bg-white/12`}>
           {segs.map((s) => {
             const inicio = s.inicio;
             const yaEstaba = desde !== undefined && inicio + s.valor <= desde + 0.01;
@@ -64,7 +64,7 @@ export default function Bateria({
           {size !== "sm" && (
             <span className="absolute inset-0 grid place-items-center">
               <Zap
-                className={`${size === "lg" ? "size-7" : "size-5"} ${valor > 55 ? "text-go" : "text-white/70"}`}
+                className={`${size === "lg" ? "size-7" : "size-5"} ${valor > 55 ? "text-go" : "text-white/85"}`}
                 fill="currentColor"
                 strokeWidth={0}
               />

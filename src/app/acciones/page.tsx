@@ -37,7 +37,7 @@ export default function Acciones() {
             key={label}
             href={href}
             className={`relative flex aspect-[1/0.92] flex-col items-center justify-center gap-2 rounded-xl border-2 p-2 text-center ${
-              nuevo ? "border-go bg-go text-white" : "border-line text-disa"
+              nuevo ? "border-go bg-go-grad text-white" : "border-line text-disa"
             }`}
           >
             {nuevo && (

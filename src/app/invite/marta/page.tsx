@@ -7,14 +7,14 @@ import { useGo } from "@/lib/store";
 export default function Invitacion() {
   const crew = useGo((s) => s.crew);
   return (
-    <div className="flex min-h-full flex-col bg-go px-6 pb-8 pt-8 text-white">
+    <div className="flex min-h-full flex-col bg-go-grad px-6 pb-8 pt-8 text-white">
       <MarcaGo className="text-go-yellow" />
 
       <h1 className="mt-10 font-display text-[40px] font-extrabold italic leading-[0.95]">
         Marta te invita
         <br />a su Crew
       </h1>
-      <p className="mt-3 max-w-[32ch] text-[15px] leading-relaxed text-white/75">
+      <p className="mt-3 max-w-[32ch] text-[15px] leading-relaxed text-white/85">
         Una Crew es un grupo de 2 a 5 amigos. Cada semana que todos pasáis por DISA, ganáis una recompensa
         juntos.
       </p>
@@ -44,7 +44,7 @@ export default function Invitacion() {
 
       <div className="mt-auto pt-8">
         <BotonLink href="/onboarding">Unirme a la Crew</BotonLink>
-        <p className="mt-4 flex items-center justify-center gap-1.5 text-[12.5px] text-white/60">
+        <p className="mt-4 flex items-center justify-center gap-1.5 text-[12.5px] text-white/80">
           <Lock className="size-3.5" /> Tus amigos nunca ven lo que gastas ni dónde repostas.
         </p>
       </div>

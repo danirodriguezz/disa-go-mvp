@@ -32,9 +32,9 @@ export default function Onboarding() {
 
   return (
     <div className="flex min-h-full flex-col bg-white">
-      <div className="bg-go px-6 pb-5 pt-5 text-white">
+      <div className="bg-go-grad px-6 pb-5 pt-5 text-white">
         <MarcaGo className="text-[18px] text-go-yellow" />
-        <p className="mt-4 text-[13px] text-white/70">Paso {paso + 1} de 3</p>
+        <p className="mt-4 text-[13px] text-white/85">Paso {paso + 1} de 3</p>
         <div className="mt-2 flex gap-1.5" aria-hidden>
           {PASOS.map((p, i) => (
             <span key={p.titulo} className={`h-1.5 flex-1 rounded-full ${i <= paso ? "bg-go-yellow" : "bg-white/20"}`} />

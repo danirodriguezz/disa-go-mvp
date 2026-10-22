@@ -19,18 +19,18 @@ export default function DisaGo() {
 
   return (
     <div className="min-h-full bg-paper pb-8">
-      <section className="bg-go px-5 pb-7 pt-5 text-white">
+      <section className="bg-go-grad px-5 pb-7 pt-5 text-white">
         <div className="flex items-center justify-between">
           <MarcaGo className="text-go-yellow" />
-          <span className="text-[13px] text-white/60">Semana {s.semanaNum}</span>
+          <span className="text-[13px] text-white/80">Semana {s.semanaNum}</span>
         </div>
 
         <div className="mt-6 flex items-end justify-between">
           <div>
-            <p className="text-[14px] text-white/70">Batería de esta semana</p>
+            <p className="text-[14px] text-white/85">Batería de esta semana</p>
             <NumeroBateria valor={valor} className="text-[84px] text-go-yellow" />
           </div>
-          <p className="mb-3 max-w-[13ch] text-right text-[13px] leading-snug text-white/60">
+          <p className="mb-3 max-w-[13ch] text-right text-[13px] leading-snug text-white/80">
             {llena ? "Llena. Tu recompensa te espera." : "Se vacía el lunes. No es una moneda: desbloquea tu recompensa."}
           </p>
         </div>
@@ -50,7 +50,7 @@ export default function DisaGo() {
             return (
               <li key={k} className="flex items-center gap-3 py-2.5">
                 <span className="size-3.5 rounded-[4px]" style={{ background: SERVICIOS[k].color }} />
-                <span className={`flex-1 text-[14.5px] ${hecho ? "" : "text-white/75"}`}>{SERVICIOS[k].label}</span>
+                <span className={`flex-1 text-[14.5px] ${hecho ? "" : "text-white/85"}`}>{SERVICIOS[k].label}</span>
                 {hecho ? (
                   <span className="flex items-center gap-1 text-[13px] text-go-yellow">
                     <Check className="size-4" strokeWidth={3} /> Sumado
@@ -58,7 +58,7 @@ export default function DisaGo() {
                 ) : (
                   <button
                     onClick={() => s.simularServicio(k, `${SERVICIOS[k].label} registrado`)}
-                    className="rounded-full border border-white/20 px-2.5 py-0.5 text-[12px] text-white/70 hover:bg-white/10"
+                    className="rounded-full border border-white/20 px-2.5 py-0.5 text-[12px] text-white/85 hover:bg-white/10"
                     aria-label={`Simular ${SERVICIOS[k].label}`}
                   >
                     Probar
@@ -72,7 +72,7 @@ export default function DisaGo() {
           })}
           <li className="flex items-center gap-3 py-2.5">
             <span className="size-3.5 rounded-[4px] bg-[repeating-linear-gradient(135deg,#fff_0_3px,#fdc528_3px_6px)]" />
-            <span className="flex-1 text-[14.5px] text-white/75">Combo surtidor + tienda</span>
+            <span className="flex-1 text-[14.5px] text-white/85">Combo surtidor + tienda</span>
             {s.semana.bonusCesta && (
               <span className="flex items-center gap-1 text-[13px] text-go-yellow">
                 <Check className="size-4" strokeWidth={3} /> Sumado
@@ -81,7 +81,7 @@ export default function DisaGo() {
             <span className="w-12 text-right font-display text-[18px] font-bold italic">+{BONUS_CESTA}%</span>
           </li>
         </ul>
-        <p className="mt-3 text-[13px] leading-relaxed text-white/60">
+        <p className="mt-3 text-[13px] leading-relaxed text-white/80">
           Cada servicio suma una vez por semana. Repostar y recargar valen lo mismo, y 70 litros valen igual que 20:
           gana quien viene, no quien más gasta.
         </p>
@@ -107,7 +107,7 @@ export default function DisaGo() {
                 ) : (
                   <button
                     onClick={() => s.simularServicio(m.servicio, "Misión completada")}
-                    className="rounded-full bg-go px-3 py-1.5 text-[12.5px] font-bold text-white"
+                    className="rounded-full bg-go-grad px-3 py-1.5 text-[12.5px] font-bold text-white"
                   >
                     Hacer
                   </button>

@@ -61,7 +61,7 @@ export default function EstacionDetectada() {
           <Wifi className="size-4" /> Estación detectada
         </motion.span>
         <h1 className="mt-3 text-[26px] font-bold leading-tight">{estacion}</h1>
-        <p className="mt-1 flex items-center gap-1.5 text-[14px] text-white/75">
+        <p className="mt-1 flex items-center gap-1.5 text-[14px] text-white/85">
           <MapPin className="size-4" /> Las Palmas de Gran Canaria
         </p>
       </div>
