@@ -99,8 +99,14 @@ export const PASOS: Paso[] = [
     momento: "semana-5",
     acto: "Volver",
     cuando: "Semana 5",
-    texto: "Reposta y, de paso, entra a la tienda: el combo surtidor + tienda suma un 10 % extra.",
+    texto: "Reposta y, de paso, entra a la tienda: el combo surtidor + tienda suma un 10 % extra y su batería se llena.",
     pista: "Compra algo en la tienda",
+  },
+  {
+    ruta: "/go/crew",
+    acto: "Volver",
+    cuando: "Semana 5",
+    texto: "Marta y Nayra ya tenían la batería llena. Con la de Lucía, la Crew está a tope: entradas de cine para todos.",
   },
   {
     ruta: "/go/recompensas",

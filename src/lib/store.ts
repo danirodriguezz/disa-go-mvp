@@ -7,6 +7,7 @@ import {
   ESTACION_ACTUAL,
   RECOMPENSA_CREW_SEMANA,
   OPCIONES_SEMANALES,
+  RECOMPENSA_CREW_TOPE,
   codigo,
   type Miembro,
   type PersonaId,
@@ -54,6 +55,8 @@ export interface Evento {
   id: number;
   titulo: string;
   resultado: ResultadoVisita;
+  /** Esta visita ha completado la meta 2 de la Crew (todos con la batería llena). */
+  crewTope: boolean;
 }
 
 export interface Privacidad {
@@ -265,13 +268,25 @@ const MOMENTOS: Record<MomentoId, () => Datos> = {
       visitasTotales: 9,
       semana: { servicios, bonusCesta: false, conCompra: true },
       racha: 5,
-      rachaCrew: 4,
+      rachaCrew: 5,
       puntos: 102,
       ahorroMes: 3.4,
-      crew: crewDe("lucia", { marta: true, lucia: true }, 5).map((m) =>
-        m.id === "lucia" ? { ...m, bateria: 80 } : m,
+      crew: crewDe("lucia", { marta: true, nayra: true, lucia: true }, 5).map((m) =>
+        m.id === "lucia" ? { ...m, bateria: 80 } : { ...m, bateria: 100 },
       ),
-      recompensas: [bienvenida(true)],
+      recompensas: [
+        bienvenida(true),
+        {
+          id: "r-crew-5",
+          tipo: "crew",
+          titulo: recompensaCrew(5),
+          detalle: "Meta de Crew cumplida. La misma para todos.",
+          recoger: "app",
+          caducaDias: 14,
+          canjeada: false,
+          codigo: "GO-CREW5",
+        },
+      ],
       ultimoPago: pagoRepostaje("lucia", ["repostaje"]),
     };
   },
@@ -384,6 +399,20 @@ export const useGo = create<Estado>()(
             codigo: codigo(),
           });
         }
+        // Meta 2: todos con la batería llena → recompensa grande para la Crew.
+        const topeAntes = s.crew.every((m) => (m.yo ? r.antes : m.bateria) >= 100);
+        const crewTope = !topeAntes && crew.every((m) => m.bateria >= 100);
+        if (crewTope) {
+          nuevas.push({
+            id: `r-crew-tope-${s.semanaNum}`,
+            tipo: "crew",
+            ...RECOMPENSA_CREW_TOPE,
+            recoger: "app",
+            caducaDias: 30,
+            canjeada: false,
+            codigo: codigo(),
+          });
+        }
         const hito = HITOS_RACHA.find((h) => r.cuentaRacha && h.semanas === racha);
         if (hito) {
           nuevas.push({
@@ -404,7 +433,7 @@ export const useGo = create<Estado>()(
           recompensas: [...nuevas, ...get().recompensas],
           rachaCrew: !todosAntes && todosAhora ? s.rachaCrew + 1 : s.rachaCrew,
           visitasTotales: s.visitasTotales + 1,
-          evento: { id: ++eventoId, titulo, resultado: r },
+          evento: { id: ++eventoId, titulo, resultado: r, crewTope },
         });
         return r;
       };

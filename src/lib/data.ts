@@ -141,4 +141,10 @@ export const RECOMPENSA_CREW_SEMANA: Record<number, string> = {
   5: "Descuento de 4 cts/l para toda la Crew",
 };
 
+// Meta 2 de la Crew: todos llenan su batería esa semana. Recompensa grande, con un partner.
+export const RECOMPENSA_CREW_TOPE = {
+  titulo: "Entradas de cine para toda la Crew",
+  detalle: "Plan con un partner local. Crew a tope: todos llenasteis la batería esta semana.",
+};
+
 export const codigo = () => "GO-" + Math.random().toString(36).slice(2, 6).toUpperCase();

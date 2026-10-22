@@ -16,6 +16,10 @@ const PASOS = [
     titulo: "Ganad juntos",
     texto: "El lunes se anuncia la recompensa de Crew. Si lo conseguís, es la misma para todos y se suma a la vuestra.",
   },
+  {
+    titulo: "Reto extra: Crew a tope",
+    texto: "Si además todos llenáis la batería esa semana, la Crew gana algo más grande: un plan con un partner, como entradas de cine.",
+  },
 ];
 
 const PREGUNTAS = [

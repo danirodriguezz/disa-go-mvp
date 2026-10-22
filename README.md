@@ -14,7 +14,7 @@ npm run build      # comprobación antes de desplegar
 
 ## Cómo se usa
 
-- `/` → bienvenida: **Empezar la historia** (el año de Lucía en 16 pasos) o **Explorar la app por mi cuenta**.
+- `/` → bienvenida: **Empezar la historia** (el año de Lucía en 17 pasos) o **Explorar la app por mi cuenta**.
 - Botón de claqueta (abajo a la izquierda) → panel de demo: saltar a un momento, cambiar de persona (Lucía, Álex, Nayra) o reiniciar.
 
 ## Enlaces directos (para el vídeo y la presentación)

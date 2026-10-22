@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, ChevronDown, Gift, ShoppingBag } from "lucide-react";
+import { Check, ChevronDown, Gift, ShoppingBag, Ticket } from "lucide-react";
 import Bateria, { NumeroBateria } from "@/components/Bateria";
 import { BotonLink, Boton } from "@/components/ui";
 import { useGo } from "@/lib/store";
@@ -35,6 +35,7 @@ export default function PagoCompletado() {
     ...(p.tienda && s.semana.bonusCesta ? [`Combo cesta +${BONUS_CESTA} %`] : []),
   ].join(" · ");
   const pendienteTienda = s.recompensas.find((r) => r.recoger === "tienda" && !r.canjeada);
+  const crewTope = s.recompensas.find((r) => r.id === `r-crew-tope-${s.semanaNum}`);
 
   return (
     <div className="min-h-full bg-paper pb-8">
@@ -115,6 +116,24 @@ export default function PagoCompletado() {
           </BotonLink>
         )}
       </div>
+
+      {crewTope && (
+        <motion.div
+          initial={{ opacity: 0, y: 10, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ delay: 0.5, type: "spring", damping: 16 }}
+        >
+          <Link href="/go/crew" className="mx-5 mt-4 flex items-center gap-3 rounded-3xl bg-go-yellow p-5 text-go">
+            <Ticket className="size-8 shrink-0" />
+            <span>
+              <span className="block font-display text-[22px] font-extrabold italic leading-none">¡Crew a tope!</span>
+              <span className="mt-1 block text-[14px]">
+                Todos habéis llenado la batería. Desbloqueado: {crewTope.titulo}.
+              </span>
+            </span>
+          </Link>
+        </motion.div>
+      )}
 
       {/* Respuesta al feedback de DISA: pagar sin caja no debe vaciar la tienda */}
       {!p.tienda && (

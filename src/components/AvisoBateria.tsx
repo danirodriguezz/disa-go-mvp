@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Gift, Zap } from "lucide-react";
+import { Gift, Ticket, Zap } from "lucide-react";
 import { useGo } from "@/lib/store";
 import { BONUS_CESTA, SERVICIOS, pct } from "@/lib/rules";
 
@@ -52,6 +52,15 @@ export default function AvisoBateria() {
               {pct(r.despues)}%
             </span>
           </div>
+          {evento.crewTope && (
+            <Link
+              href="/go/crew"
+              onClick={limpiar}
+              className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-white/10 py-2.5 font-bold text-go-yellow"
+            >
+              <Ticket className="size-4" /> ¡Crew a tope! Plan para toda la Crew
+            </Link>
+          )}
           {r.llenaAhora && (
             <Link
               href="/go/recompensas"
