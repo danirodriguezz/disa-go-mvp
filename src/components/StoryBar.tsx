@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, ChevronLeft, ChevronUp, MousePointerClick, X } from "lucide-react";
@@ -47,11 +47,17 @@ export default function StoryBar() {
   const [plegada, setPlegada] = useState(false);
 
   // Si la persona avanza tocando la propia app, la historia la sigue.
+  // Solo reacciona a cambios de pantalla: al pulsar "Siguiente" el paso cambia
+  // antes que la ruta, y sin esto se confundiría con otro paso de la misma pantalla.
+  const rutaAnterior = useRef(path);
   useEffect(() => {
+    if (rutaAnterior.current === path) return;
+    rutaAnterior.current = path;
+    const { activo, paso } = useGo.getState().story;
     if (!activo || PASOS[paso]?.ruta === path) return;
     const j = PASOS.findIndex((p, i) => i > paso && i <= paso + 2 && p.ruta === path);
     if (j !== -1) setStory({ paso: j });
-  }, [path, activo, paso, setStory]);
+  }, [path, setStory]);
 
   if (!activo || clean) return null;
   const p = PASOS[paso];

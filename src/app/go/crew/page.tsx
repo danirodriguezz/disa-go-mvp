@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, ChevronRight, Coffee, EyeOff, Sparkles, Ticket, UserPlus, Zap } from "lucide-react";
+import { Check, Coffee, EyeOff, Sparkles, Ticket, UserPlus, Zap } from "lucide-react";
 import { Barra, Boton, Inicial } from "@/components/ui";
 import { recompensaCrew, useGo } from "@/lib/store";
 import { bateria } from "@/lib/rules";
@@ -124,10 +123,6 @@ export default function Crew() {
       </section>
 
       <div className="mx-5 mt-4 space-y-3">
-        <Link href="/go/crew/como-funciona" className="flex items-center gap-3 rounded-2xl bg-white p-4 font-bold text-disa">
-          <span className="flex-1">Cómo funciona tu Crew</span>
-          <ChevronRight className="size-5" />
-        </Link>
         {huecos > 0 && (
           <button
             onClick={() => {

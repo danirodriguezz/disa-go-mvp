@@ -82,12 +82,6 @@ export const PASOS: Paso[] = [
     pista: "Pasa por la cafetería",
   },
   {
-    ruta: "/go/crew/como-funciona",
-    acto: "Volver",
-    cuando: "Semana 2",
-    texto: "La Crew es cooperativa: de 2 a 5 amigos, sin rankings y sin ver lo que gasta nadie.",
-  },
-  {
     ruta: "/go/racha",
     momento: "semana-4",
     acto: "Volver",
