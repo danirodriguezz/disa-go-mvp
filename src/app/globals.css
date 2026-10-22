@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
+/*
+  Tokens.
+  Mi Energía DISA: colores sacados de las capturas reales de la app.
+  DISA GO: capa nueva en azul marino + amarillo, como la presentación.
+*/
+@theme {
+  --color-disa: #005ba9;
+  --color-disa-dark: #00478a;
+  --color-disa-ink: #1d3f7a;
+  --color-sun: #fdd41e;
+  --color-sun-soft: #fff4bf;
+  --color-olive: #8a7a0e;
+  --color-sky: #b3e0f5;
+  --color-paper: #f5f6f8;
+  --color-line: #e3e7ee;
+  --color-ink: #1b1f27;
+  --color-mute: #5d6878;
+
+  --color-go: #0a2543;
+  --color-go-2: #13335a;
+  --color-go-3: #1f4675;
+  --color-go-yellow: #fdc528;
+  --color-ok: #23955a;
+
+  --font-sans: var(--font-roboto), system-ui, sans-serif;
+  --font-display: var(--font-barlow), var(--font-roboto), sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #dfe5ec;
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* El contenido con scroll vive dentro del marco del móvil */
+.app-scroll {
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.app-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-go-yellow);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
