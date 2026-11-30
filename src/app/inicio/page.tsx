@@ -41,9 +41,12 @@ export default function Inicio() {
             <p className="text-[12px] text-mute">puntos</p>
           </div>
         </div>
-        <p className="text-center text-[14px] text-mute">
-          Este mes has ahorrado <strong className="text-ok">{eur(ahorro)}</strong>
-        </p>
+        {/* El día 0 no hay ahorro: no se enseña «0,00 €» */}
+        {ahorro > 0 && (
+          <p className="text-center text-[14px] text-mute">
+            Este mes has ahorrado <strong className="text-ok">{eur(ahorro)}</strong>
+          </p>
+        )}
       </div>
 
       <Link
@@ -52,7 +55,7 @@ export default function Inicio() {
       >
         <ScanLine className="size-7 shrink-0 text-disa" />
         <span className="flex-1">
-          <span className="block font-bold">¿Estás en {ESTACION_ACTUAL.nombre}?</span>
+          <span className="block font-bold">¿Estás en {electrico ? "DISA Chil" : ESTACION_ACTUAL.nombre}?</span>
           <span className="block text-[13px] text-mute">
             {electrico ? "Te proponemos un cargador libre" : "Te proponemos el surtidor y pagas sin pasar por caja"}
           </span>

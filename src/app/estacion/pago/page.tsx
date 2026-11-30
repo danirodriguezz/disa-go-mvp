@@ -13,6 +13,7 @@ const fila = "flex justify-between border-t border-line py-2 text-[14.5px]";
 
 export default function PagoCompletado() {
   const s = useGo();
+  const electrico = s.vehiculo?.energia === "Eléctrico";
   const pagado = useRef(false);
   const [recibo, setRecibo] = useState(false);
 
@@ -143,7 +144,7 @@ export default function PagoCompletado() {
           </p>
           <p className="mt-1 text-[14px] text-mute">
             {pendienteTienda ? `Te espera dentro: ${pendienteTienda.titulo}. ` : ""}
-            Si compras algo ahora, el combo surtidor + tienda suma un {BONUS_CESTA} % extra a tu batería.
+            Si compras algo ahora, el combo {electrico ? "cargador" : "surtidor"} + tienda suma un {BONUS_CESTA} % extra a tu batería.
           </p>
           <Boton tono="outline" className="mt-4" onClick={s.comprarEnTienda}>
             Comprar en la tienda
@@ -153,9 +154,11 @@ export default function PagoCompletado() {
 
       <div className="mx-5 mt-4 rounded-3xl bg-white p-5">
         <p className="text-[13px] font-bold text-mute">En la low-cost</p>
-        <p className="mt-1 text-[14.5px] text-ink">Repostar, ir a caja, hacer cola y pagar.</p>
+        <p className="mt-1 text-[14.5px] text-ink">{electrico ? "Recargar" : "Repostar"}, ir a caja, hacer cola y pagar.</p>
         <p className="mt-3 text-[13px] font-bold text-mute">Con DISA GO</p>
-        <p className="mt-1 text-[14.5px] text-ink">Repostar e irte, con la batería un {pct(sumado)} % más llena.</p>
+        <p className="mt-1 text-[14.5px] text-ink">
+          {electrico ? "Recargar" : "Repostar"} e irte, con la batería un {pct(sumado)} % más llena.
+        </p>
       </div>
 
       <Link href="/go" className="mx-5 mt-4 block py-2 text-center text-[15px] font-bold text-disa">

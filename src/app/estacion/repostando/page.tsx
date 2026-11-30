@@ -56,7 +56,9 @@ export default function Repostando() {
       </div>
 
       <p className="mx-6 mt-6 text-[14px] leading-relaxed text-white/80">
-        Cuando termines, cuelga la manguera y vete. El pago se hace solo desde la app.
+        {electrico
+          ? "Cuando termines, desconecta el cable y vete. El pago se hace solo desde la app."
+          : "Cuando termines, cuelga la manguera y vete. El pago se hace solo desde la app."}
       </p>
 
       <div className="mt-auto px-6 pb-8 pt-6">

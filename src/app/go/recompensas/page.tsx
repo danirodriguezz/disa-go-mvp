@@ -163,9 +163,11 @@ function Recompensas() {
           <Boton className="mt-5" disabled={!eleccion} onClick={() => eleccion && s.elegirRecompensa(eleccion)}>
             Elegir
           </Boton>
-          <p className="mt-4 text-center text-[13.5px] text-white/85">
-            Este mes has ahorrado <strong className="text-go-yellow">{eur(s.ahorroMes)}</strong>
-          </p>
+          {s.ahorroMes > 0 && (
+            <p className="mt-4 text-center text-[13.5px] text-white/85">
+              Este mes has ahorrado <strong className="text-go-yellow">{eur(s.ahorroMes)}</strong>
+            </p>
+          )}
         </section>
       ) : (
         <section className="bg-go-grad px-5 pb-7 pt-3 text-white">
@@ -187,9 +189,11 @@ function Recompensas() {
               </p>
             </>
           )}
-          <p className="mt-4 text-[13.5px] text-white/80">
-            Este mes has ahorrado <strong className="text-go-yellow">{eur(s.ahorroMes)}</strong>
-          </p>
+          {s.ahorroMes > 0 && (
+            <p className="mt-4 text-[13.5px] text-white/80">
+              Este mes has ahorrado <strong className="text-go-yellow">{eur(s.ahorroMes)}</strong>
+            </p>
+          )}
         </section>
       )}
 

@@ -54,7 +54,8 @@ export default function Crew() {
               <div className="min-w-0 flex-1">
                 <p className="font-bold">{m.yo ? `${m.nombre} (tú)` : m.nombre}</p>
                 <p className="text-[12.5px] text-white/80">
-                  {m.vino ? "Ha pasado esta semana" : "Aún no ha pasado"} · racha de {m.racha}
+                  {m.vino ? "Ha pasado esta semana" : "Aún no ha pasado"} ·{" "}
+                  <span className="whitespace-nowrap">racha de {m.racha}</span>
                 </p>
               </div>
               <div className="w-16" aria-label={`Batería ${m.yo ? Math.round(bateria(s.semana)) : m.bateria} %`}>
