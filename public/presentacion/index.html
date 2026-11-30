@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base href="/presentacion/">
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DISA GO · Pitch final</title>
+
+<!-- Fuentes locales: Barlow Condensed (titulares y cifras, como en la app) + Barlow (texto).
+     Están en ./fonts para poder proyectar sin conexión. -->
+<link rel="stylesheet" href="fonts/fonts.css">
+
+<style>
+/* ===========================================
+   TEMA · variables de marca
+   Azul marino del PDF para fondos, amarillo DISA GO para cifras,
+   azules de la app para cabeceras de tótem.
+   =========================================== */
+:root {
+    --stage-bg: #041120;
+    --slide-bg: #0A2543;
+    --navy: #0A2543;
+    --navy-2: #061a31;
+    --led: #0b1626;
+    --y: #FDC528;
+    --b: #0864BF;
+    --b2: #2A8DDC;
+    --disa: #005BA9;
+    --ink: #1D3F7A;
+    --text: #ffffff;
+    --soft: #c9d5e3;
+    --mute: #8fa3ba;
+    --line: rgba(255, 255, 255, .12);
+    --card: rgba(255, 255, 255, .06);
+    --ok: #23955A;
+    /* Serie de gráficos validada (dataviz) sobre #0A2543 */
+    --low: #E2603F;
+    --main: #3B8FD8;
+
+    --font-display: "Barlow Condensed", sans-serif;
+    --font-body: "Barlow", sans-serif;
+    --pad: 120px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===========================================
+   FIXED 16:9 STAGE (viewport-base.css, completo)
+   =========================================== */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--slide-bg, #fff); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block; visibility: hidden; opacity: 0; pointer-events: none; background: var(--slide-bg, #fff); }
+.slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+.deck-controls { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 1000; }
+@media print {
+    html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+    .deck-viewport { position: static; overflow: visible; background: #fff; }
+    .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+    .slide { position: relative; display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+    .slide:last-child { break-after: auto; page-break-after: auto; }
+    .deck-controls { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+}
+
+/* ===========================================
+   FONDO · azul marino con diagonales (estilo tótem)
+   =========================================== */
+.slide {
+    color: var(--text);
+    font-family: var(--font-body);
+    background:
+        radial-gradient(1200px 800px at 88% 6%, #123a66 0%, transparent 60%),
+        linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+}
+.slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(-62deg, transparent 0 120px, rgba(255, 255, 255, .022) 120px 240px);
+    pointer-events: none;
+}
+
+/* ===========================================
+   ANIMACIONES · entrada escalonada al mostrar la diapositiva
+   Retraso por elemento con style="--d:.3s"
+   =========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity .7s var(--ease), transform .7s var(--ease);
+    transition-delay: var(--d, 0s);
+}
+.slide.visible .reveal { opacity: 1; transform: none; }
+.fill-x { transform: scaleX(0); transform-origin: left; transition: transform .8s var(--ease); transition-delay: var(--d, .3s); }
+.slide.visible .fill-x { transform: scaleX(1); }
+
+/* ===========================================
+   TIPOGRAFÍA COMÚN
+   =========================================== */
+.eyebrow {
+    position: absolute;
+    left: var(--pad);
+    top: 70px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    font: 700 22px var(--font-body);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #8fb3da;
+}
+/* Pastillas de los 3 actos (el activo en amarillo) */
+.acts { display: flex; gap: 8px; margin-left: 10px; letter-spacing: .06em; }
+.acts span { padding: 6px 16px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, .22); color: var(--mute); font-size: 18px; }
+.acts span.on { background: var(--y); border-color: var(--y); color: var(--navy); }
+
+.title {
+    position: absolute;
+    left: var(--pad);
+    top: 122px;
+    width: 1680px;
+    font: 800 italic 84px/1 var(--font-display);
+    letter-spacing: -.005em;
+}
+.title em { font-style: inherit; color: var(--y); }
+.lead { font: 400 30px/1.4 var(--font-body); color: var(--soft); }
+.lead b { color: #fff; font-weight: 600; }
+.note { font: 500 italic 20px/1.4 var(--font-body); color: var(--mute); }
+
+/* Chip de funcionalidad («01 · DISA Crew») */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--y);
+    color: var(--navy);
+    font: 700 21px var(--font-body);
+    white-space: nowrap;
+}
+.chip.ghost { background: transparent; color: var(--y); border: 2px solid var(--y); }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ===========================================
+   COMPONENTE · LED de precio (cifras como en un tótem de gasolinera)
+   =========================================== */
+.led {
+    display: inline-block;
+    background: var(--led);
+    color: var(--y);
+    font: 800 italic 88px/1 var(--font-display);
+    padding: 8px 22px 4px;
+    border-radius: 12px;
+    text-align: right;
+    box-shadow: inset 0 0 0 3px #1c2c44;
+    white-space: nowrap;
+}
+.led.sm { font-size: 46px; padding: 6px 14px 2px; border-radius: 10px; min-width: 128px; text-align: center; }
+.led.xs { font-size: 34px; padding: 4px 12px 1px; border-radius: 8px; }
+
+/* ===========================================
+   COMPONENTE · Tótem (panel blanco con cabecera azul y filas LED)
+   =========================================== */
+.totem {
+    position: absolute;
+    background: #fff;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 40px 90px rgba(0, 0, 0, .45);
+    color: var(--ink);
+}
+.totem .head {
+    background: linear-gradient(135deg, var(--b), var(--b2));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 36px;
+    height: 110px;
+    font: 700 24px var(--font-body);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+.totem .head img { height: 54px; }
+.totem .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 28px;
+    margin: 0 36px;
+    padding: 24px 0;
+    border-bottom: 3px solid #e3e7ee;
+}
+.totem .row:last-child { border-bottom: 0; }
+.totem .row .lab { font: 600 28px/1.25 var(--font-body); color: var(--ink); }
+.totem .row .lab small { display: block; font: 500 21px/1.35 var(--font-body); color: #5D6878; margin-top: 4px; }
+
+/* ===========================================
+   COMPONENTE · Dato → decisión (la trazabilidad que pide el brief)
+   =========================================== */
+.dd {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 18px 22px;
+    border-radius: 18px;
+    background: var(--card);
+    border: 2px solid var(--line);
+}
+.dd .t { font: 500 23px/1.35 var(--font-body); color: var(--soft); }
+.dd .t b { display: block; color: #fff; font-weight: 600; font-size: 22px; letter-spacing: .02em; }
+.dd .t b::before { content: "DATO · "; color: var(--y); font-weight: 700; letter-spacing: .12em; font-size: 17px; }
+.dd .t i { font-style: normal; color: #fff; }
+
+/* ===========================================
+   COMPONENTE · Móvil con captura del MVP
+   Altura ≈ 2,08 × ancho (capturas 390×844)
+   =========================================== */
+.phone {
+    position: absolute;
+    width: var(--w, 300px);
+    padding: calc(var(--w, 300px) * .035);
+    border-radius: calc(var(--w, 300px) * .15);
+    background: var(--led);
+    box-shadow: 0 34px 70px rgba(0, 0, 0, .5), inset 0 0 0 2px #26364f;
+}
+.phone img { display: block; width: 100%; border-radius: calc(var(--w, 300px) * .12); }
+.cap {
+    position: absolute;
+    font: 600 21px/1.3 var(--font-body);
+    color: var(--soft);
+}
+.cap b { display: block; color: var(--y); font: 800 italic 30px/1 var(--font-display); letter-spacing: .02em; margin-bottom: 4px; }
+
+/* ===========================================
+   COMPONENTE · Batería segmentada (elemento firma)
+   =========================================== */
+.bat {
+    position: absolute;
+    border: 6px solid #fff;
+    border-radius: 22px;
+    padding: 10px;
+    display: flex;
+    gap: 8px;
+}
+.bat::after { content: ""; position: absolute; right: -24px; top: 50%; transform: translateY(-50%); width: 14px; height: 38%; background: #fff; border-radius: 0 8px 8px 0; }
+.bat .seg { flex: var(--w); border-radius: 10px; }
+.hatch { background: repeating-linear-gradient(45deg, var(--y) 0 12px, #fff 12px 24px) !important; }
+
+/* ===========================================
+   PIE · generado por JS: progreso (batería del deck), fuente y QR
+   =========================================== */
+.foot {
+    position: absolute;
+    left: var(--pad);
+    right: var(--pad);
+    bottom: 26px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    z-index: 3;
+    font: 500 17px/1.3 var(--font-body);
+    color: var(--mute);
+}
+.foot .prog { display: flex; align-items: center; gap: 12px; flex: none; }
+.foot .prog .cells { display: flex; gap: 3px; padding: 3px; border: 2px solid rgba(255, 255, 255, .5); border-radius: 6px; position: relative; }
+.foot .prog .cells::after { content: ""; position: absolute; right: -6px; top: 6px; width: 3px; height: 8px; background: rgba(255, 255, 255, .5); border-radius: 0 2px 2px 0; }
+.foot .prog .cells i { width: 9px; height: 14px; border-radius: 2px; background: rgba(255, 255, 255, .12); }
+.foot .prog .cells i.on { background: var(--y); }
+.foot .prog .num { font: 800 italic 22px var(--font-display); color: #fff; }
+.foot .src { flex: 1; }
+.foot .qr { display: flex; align-items: center; gap: 12px; text-align: right; flex: none; }
+.foot .qr img { width: 54px; height: 54px; background: #fff; padding: 4px; border-radius: 6px; }
+
+/* ===========================================
+   DIAPOSITIVA 1 · PORTADA
+   =========================================== */
+.s-cover .eyebrow { top: 110px; }
+.s-cover h1 { position: absolute; left: 108px; top: 190px; font: 900 italic 330px/.82 var(--font-display); letter-spacing: -.02em; }
+.s-cover h1 span { color: var(--y); }
+.s-cover .claim { position: absolute; left: 120px; top: 500px; width: 980px; font: 800 italic 84px/.98 var(--font-display); text-transform: uppercase; }
+.s-cover .claim s { text-decoration-thickness: 8px; text-decoration-color: var(--low); color: #7f93ab; }
+.s-cover .claim em { font-style: inherit; color: var(--y); }
+.s-cover .bat { left: 120px; bottom: 150px; width: 900px; height: 110px; }
+.s-cover .batlab { position: absolute; left: 1060px; bottom: 166px; font: 800 italic 96px var(--font-display); color: var(--y); }
+.s-cover .team { position: absolute; left: 120px; bottom: 70px; font: 500 22px var(--font-body); color: var(--mute); }
+.s-cover .totem { right: 150px; top: 90px; width: 520px; }
+.s-cover .totem .head { height: 160px; justify-content: center; }
+.s-cover .totem .head img { height: 76px; }
+.s-cover .totem .row b { font: 700 28px var(--font-body); letter-spacing: .1em; text-transform: uppercase; }
+.s-cover .totem .led { min-width: 210px; }
+.s-cover .qrrow { display: flex; gap: 22px; align-items: center; margin: 26px 36px 34px; font: 600 24px/1.3 var(--font-body); }
+.s-cover .qrrow img { width: 150px; }
+.s-cover .qrrow small { display: block; font: 500 19px var(--font-body); color: #5D6878; margin-top: 6px; }
+.seg-a { background: var(--y); } .seg-b { background: var(--b2); } .seg-c { background: #f08a5d; }
+
+/* ===========================================
+   DIAPOSITIVA 2 · YA CONOCÉIS EL PROBLEMA (resumen de los datos de DISA)
+   =========================================== */
+.s-gz .kpis { position: absolute; left: var(--pad); top: 400px; width: 1680px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.s-gz .kpi { background: #fff; border-radius: 24px; overflow: hidden; color: var(--ink); box-shadow: 0 30px 70px rgba(0, 0, 0, .4); }
+.s-gz .kpi .h { background: linear-gradient(135deg, var(--b), var(--b2)); color: #fff; font: 700 19px var(--font-body); letter-spacing: .14em; text-transform: uppercase; padding: 18px 28px; }
+.s-gz .kpi .b { padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 18px; }
+.s-gz .kpi .led { font-size: 104px; align-self: flex-start; }
+.s-gz .kpi p { font: 500 25px/1.35 var(--font-body); color: #3c4a5c; }
+.s-gz .kpi p b { color: var(--navy); }
+.s-gz .say { position: absolute; left: var(--pad); top: 815px; width: 1680px; font: 700 italic 50px/1.08 var(--font-display); }
+.s-gz .say em { font-style: inherit; color: var(--y); }
+
+/* ===========================================
+   DIAPOSITIVA 3 · EVIDENCIA EXTERNA (4 datos → 4 decisiones)
+   =========================================== */
+.s-ev .totem { left: var(--pad); top: 290px; width: 1680px; }
+.s-ev .totem .head { height: 84px; font-size: 20px; }
+.s-ev .totem .head small { font: 500 italic 19px var(--font-body); letter-spacing: 0; text-transform: none; opacity: .9; }
+.s-ev .erow { display: grid; grid-template-columns: 230px 1fr 50px 470px; align-items: center; gap: 26px; margin: 0 36px; padding: 18px 0; border-bottom: 3px solid #e3e7ee; }
+.s-ev .erow:last-child { border-bottom: 0; }
+.s-ev .erow .led { font-size: 70px; text-align: center; }
+.s-ev .erow .lab { font: 600 26px/1.3 var(--font-body); color: var(--ink); }
+.s-ev .erow .lab small { display: block; font: 500 19px/1.3 var(--font-body); color: #5D6878; margin-top: 6px; }
+.s-ev .erow .arr { font: 800 44px var(--font-display); color: var(--disa); text-align: center; }
+.s-ev .erow .dec { background: var(--y); border-radius: 16px; padding: 14px 20px; font: 500 21px/1.3 var(--font-body); color: var(--navy); }
+.s-ev .erow .dec b { display: block; font: 800 italic 32px/1 var(--font-display); margin-bottom: 4px; }
+svg text { font-family: var(--font-body); }
+
+/* ===========================================
+   DIAPOSITIVA 4 · LUCÍA
+   =========================================== */
+.s-lu .title { width: 1180px; }
+.s-lu .who { position: absolute; left: var(--pad); top: 360px; display: flex; gap: 28px; align-items: center; }
+.s-lu .av { width: 120px; height: 120px; border-radius: 50%; background: var(--y); color: var(--navy); display: grid; place-items: center; font: 900 italic 76px var(--font-display); }
+.s-lu .who p { font: 500 28px/1.35 var(--font-body); color: var(--soft); }
+.s-lu .who p b { display: block; font: 800 italic 50px/1 var(--font-display); color: #fff; }
+.s-lu .qf { position: absolute; left: var(--pad); top: 520px; width: 1180px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.s-lu .qf div { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 22px 26px; font: 500 26px/1.35 var(--font-body); color: #fff; }
+.s-lu .qf div span { display: block; font: 700 18px var(--font-body); letter-spacing: .16em; color: var(--y); margin-bottom: 8px; }
+.s-lu .doors { position: absolute; left: var(--pad); top: 730px; width: 1180px; }
+.s-lu .doors h4 { font: 700 18px var(--font-body); letter-spacing: .16em; color: #8fb3da; margin-bottom: 14px; }
+.s-lu .doors .row5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.s-lu .doors .row5 div { border-radius: 14px; padding: 14px 16px; background: var(--card); border: 2px solid var(--line); font: 500 19px/1.3 var(--font-body); color: var(--soft); }
+.s-lu .doors .row5 div b { display: block; font: 800 italic 30px/1 var(--font-display); color: #fff; margin-bottom: 4px; }
+.s-lu .doors .row5 div.main { background: var(--y); border-color: var(--y); color: var(--navy); }
+.s-lu .doors .row5 div.main b { color: var(--navy); }
+.s-lu .phone { right: 250px; top: 150px; --w: 340px; transform: rotate(3deg); }
+.s-lu .cap { right: 140px; top: 890px; width: 560px; text-align: center; }
+
+/* ===========================================
+   DIAPOSITIVA 5 · ACTO 1
+   =========================================== */
+.s-a1 .left { position: absolute; left: var(--pad); top: 380px; width: 610px; display: flex; flex-direction: column; gap: 18px; }
+.s-a1 .phone { --w: 286px; top: 400px; }
+.s-a1 .cap { top: 330px; width: 300px; }
+
+/* ===========================================
+   DIAPOSITIVA 6 · BATERÍA
+   =========================================== */
+.s-bt .bars { position: absolute; left: var(--pad); top: 300px; width: 1000px; }
+.s-bt .bars h4, .s-bt .cmp h4 { font: 700 18px var(--font-body); letter-spacing: .16em; color: #8fb3da; margin-bottom: 14px; }
+.s-bt .br { display: grid; grid-template-columns: 210px 1fr 90px; align-items: center; gap: 18px; height: 46px; }
+.s-bt .br span { font: 600 23px var(--font-body); color: var(--soft); }
+.s-bt .br .track { height: 26px; background: rgba(255, 255, 255, .06); border-radius: 6px; }
+.s-bt .br .bar { height: 100%; background: var(--y); border-radius: 0 6px 6px 0; }
+.s-bt .br b { font: 800 italic 34px var(--font-display); text-align: right; }
+.s-bt .cmp { position: absolute; left: var(--pad); top: 735px; width: 1000px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.s-bt .cmp > div { border-radius: 18px; padding: 18px 22px; background: var(--card); border: 2px solid var(--line); font: 500 22px/1.45 var(--font-body); color: var(--soft); }
+.s-bt .cmp > div.go { border-color: var(--y); background: rgba(253, 197, 40, .08); }
+.s-bt .cmp h5 { font: 800 italic 32px/1 var(--font-display); color: #fff; margin-bottom: 8px; }
+.s-bt .cmp .go h5 { color: var(--y); }
+.s-bt .phone { --w: 300px; right: 470px; top: 330px; }
+.s-bt .rules { position: absolute; right: var(--pad); top: 330px; width: 300px; display: flex; flex-direction: column; gap: 16px; }
+.s-bt .rules div { font: 500 22px/1.35 var(--font-body); color: var(--soft); padding-left: 18px; border-left: 4px solid var(--y); }
+.s-bt .rules div b { display: block; color: #fff; font: 800 italic 32px/1.05 var(--font-display); margin-bottom: 4px; }
+
+/* ===========================================
+   DIAPOSITIVA 7 · CREW
+   =========================================== */
+.s-cr .phone { --w: 300px; top: 330px; }
+.s-cr .goals { position: absolute; left: 860px; top: 320px; width: 940px; display: flex; flex-direction: column; gap: 16px; }
+.s-cr .goal { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; padding: 20px 26px; border-radius: 20px; background: #fff; color: var(--ink); }
+.s-cr .goal .led { font-size: 56px; text-align: center; }
+.s-cr .goal h5 { font: 800 italic 38px/1 var(--font-display); color: var(--navy); }
+.s-cr .goal p { font: 500 23px/1.35 var(--font-body); color: #3c4a5c; margin-top: 6px; }
+.s-cr .goal p b { color: var(--disa); }
+.s-cr .priv { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.s-cr .priv div { border-radius: 18px; padding: 16px 22px; background: var(--card); border: 2px solid var(--line); font: 500 22px/1.4 var(--font-body); color: var(--soft); }
+.s-cr .priv div span { display: block; font: 700 17px var(--font-body); letter-spacing: .16em; margin-bottom: 6px; }
+.s-cr .priv .yes span { color: #6fd39b; }
+.s-cr .priv .no span { color: #ff8f73; }
+
+/* ===========================================
+   DIAPOSITIVA 8 · ACTO 3
+   =========================================== */
+.s-a3 .left { position: absolute; left: var(--pad); top: 330px; width: 720px; display: flex; flex-direction: column; gap: 22px; }
+.s-a3 .quote { font: 700 italic 46px/1.08 var(--font-display); color: #fff; padding-left: 26px; border-left: 6px solid var(--y); }
+.s-a3 .quote small { display: block; margin-top: 10px; font: 500 20px var(--font-body); color: var(--mute); font-style: normal; }
+.s-a3 .hitos h4, .s-a3 .rk h4 { font: 700 18px var(--font-body); letter-spacing: .16em; color: #8fb3da; margin-bottom: 12px; }
+.s-a3 .hitos .row4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.s-a3 .hitos .row4 div { text-align: center; font: 500 19px/1.25 var(--font-body); color: var(--soft); }
+.s-a3 .hitos .row4 .led { display: block; margin-bottom: 8px; text-align: center; font-size: 54px; }
+.s-a3 .rk { font: 500 23px/1.4 var(--font-body); color: var(--soft); }
+.s-a3 .rk b { color: #fff; }
+.s-a3 .phone { --w: 286px; top: 380px; }
+.s-a3 .cap { top: 320px; width: 286px; }
+
+/* ===========================================
+   DIAPOSITIVA 9 · UX JOURNEY
+   =========================================== */
+.s-jn .panel { position: absolute; left: var(--pad); top: 320px; width: 1680px; height: 620px; }
+.s-jn .bands { display: grid; grid-template-columns: 4fr 2fr 1fr; gap: 6px; }
+.s-jn .bands div { padding: 10px 0; text-align: center; font: 700 20px var(--font-body); letter-spacing: .14em; text-transform: uppercase; border-radius: 8px; }
+.s-jn .stages { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 18px; }
+.s-jn .stages div { font: 500 20px/1.3 var(--font-body); color: var(--soft); padding: 0 8px; }
+.s-jn .stages div b { display: block; font: 800 italic 34px/1 var(--font-display); color: #fff; margin-bottom: 6px; }
+.s-jn svg { display: block; margin-top: 8px; overflow: visible; }
+.s-jn .legend { display: flex; gap: 36px; align-items: center; font: 600 22px var(--font-body); color: var(--soft); margin-top: 6px; }
+.s-jn .legend i { display: inline-block; width: 40px; height: 0; border-top: 6px solid var(--y); vertical-align: middle; margin-right: 10px; border-radius: 3px; }
+.s-jn .legend i.today { border-top: 5px dashed #8fa3ba; }
+.s-jn .chip { position: absolute; right: var(--pad); top: 66px; }
+
+/* ===========================================
+   DIAPOSITIVA 10 · FEEDBACK
+   =========================================== */
+.s-fb .rows { position: absolute; left: var(--pad); top: 320px; width: 1260px; display: flex; flex-direction: column; gap: 12px; }
+.s-fb .fr { display: grid; grid-template-columns: 420px 60px 1fr; align-items: center; padding: 16px 24px; border-radius: 18px; background: var(--card); border: 2px solid var(--line); min-height: 112px; }
+.s-fb .fr .ask { font: 800 italic 32px/1.05 var(--font-display); color: #fff; }
+.s-fb .fr .ask small { display: block; font: 500 italic 19px/1.3 var(--font-body); color: var(--mute); margin-top: 4px; }
+.s-fb .fr .arr { color: var(--y); font: 800 40px var(--font-display); text-align: center; }
+.s-fb .fr .ans { font: 500 22px/1.4 var(--font-body); color: var(--soft); }
+.s-fb .fr .ans b { color: var(--y); font-weight: 600; }
+.s-fb .phone { --w: 290px; right: 150px; top: 290px; }
+.s-fb .cap { right: 115px; top: 910px; width: 360px; text-align: center; }
+
+/* ===========================================
+   DIAPOSITIVA 2 · VÍDEO A PANTALLA COMPLETA
+   Arranca solo al llegar a la diapositiva; clic para pausar.
+   Si el navegador bloquea el autoplay o falta el MP4, se ve el póster con play.
+   =========================================== */
+.s-video { background: #000; }
+.s-video::before { display: none; }
+.s-video .vid { position: absolute; inset: 0; }
+.s-video .vid video { width: 1920px; height: 1080px; max-width: none; max-height: none; object-fit: contain; display: block; background: #000; cursor: pointer; }
+.s-video .vid .ph { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; padding-bottom: 46px; text-align: center; background: url("assets/video/disa-go-poster-pdf.jpg") center / cover; cursor: pointer; }
+.s-video .vid .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(4, 17, 32, .75)); }
+.s-video .vid .ph > * { position: relative; z-index: 1; }
+.s-video .vid .ph .play { width: 96px; height: 96px; border-radius: 50%; background: var(--y); display: grid; place-items: center; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+.s-video .vid .ph .play::after { content: ""; border-left: 36px solid var(--navy); border-top: 22px solid transparent; border-bottom: 22px solid transparent; margin-left: 10px; }
+.s-video .vid .ph b { font: 800 italic 42px var(--font-display); }
+.s-video .vid .ph span { font: 500 24px var(--font-body); color: #fff; }
+.s-video .vid.blocked .ph, .s-video .vid.no-video .ph { display: flex; }
+
+/* ===========================================
+   DIAPOSITIVA 12 · PROBADLO (QR del MVP)
+   =========================================== */
+.s-vq .phone { --w: 250px; top: 370px; }
+.s-vq .cap { top: 296px; width: 270px; }
+.s-vq .note2 { position: absolute; left: var(--pad); top: 930px; width: 960px; font: 500 22px/1.4 var(--font-body); color: var(--soft); }
+.s-vq .note2 b { color: #fff; }
+.s-vq .totem { right: var(--pad); top: 200px; width: 560px; text-align: center; }
+.s-vq .totem .head { justify-content: center; }
+.s-vq .totem .qrbig { width: 430px; margin: 34px auto 14px; display: block; }
+.s-vq .totem .url { font: 800 italic 42px var(--font-display); color: var(--disa); }
+.s-vq .totem p { font: 500 23px/1.4 var(--font-body); color: #5D6878; margin: 6px 36px 34px; }
+
+/* ===========================================
+   DIAPOSITIVA 12 · VIABILIDAD · FASES + KPIs
+   =========================================== */
+.s-vi .ph3 { position: absolute; left: var(--pad); top: 280px; width: 1680px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.s-vi .ph { display: flex; flex-direction: column; gap: 14px; padding: 26px 28px; border-radius: 22px; background: var(--card); border: 2px solid var(--line); min-height: 330px; }
+.s-vi .ph.on { background: #fff; color: var(--ink); border-color: #fff; }
+.s-vi .ph .top { display: flex; gap: 18px; align-items: center; }
+.s-vi .ph .led { font-size: 50px; }
+.s-vi .ph h5 { font: 800 italic 36px/1 var(--font-display); color: #fff; }
+.s-vi .ph.on h5 { color: var(--navy); }
+.s-vi .ph p { font: 500 22px/1.38 var(--font-body); color: var(--soft); }
+.s-vi .ph.on p { color: #3c4a5c; }
+.s-vi .ph p b { color: var(--y); font-weight: 600; }
+.s-vi .ph.on p b { color: var(--disa); }
+.s-vi .ph .tag { margin-top: auto; font: 800 italic 30px/1.1 var(--font-display); color: var(--y); }
+.s-vi .ph.on .tag { color: var(--disa); }
+.s-vi .band { position: absolute; left: var(--pad); top: 650px; width: 1680px; }
+.s-vi .kpi { position: absolute; left: var(--pad); top: 815px; width: 1680px; }
+.s-vi .kpi h4 { font: 700 18px var(--font-body); letter-spacing: .16em; color: #8fb3da; margin-bottom: 12px; }
+.s-vi .kpi .k4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.s-vi .kpi .k4 div { border-top: 4px solid var(--y); padding-top: 10px; font: 500 20px/1.3 var(--font-body); color: var(--soft); }
+.s-vi .kpi .k4 div b { display: block; color: #fff; font: 800 italic 30px/1 var(--font-display); margin-bottom: 4px; }
+
+/* ===========================================
+   ORIGEN DE CADA CIFRA (diapositivas económicas)
+   Azul = dato de DISA · verde = fuente pública · amarillo = hipótesis del equipo
+   =========================================== */
+.org { display: inline-block; padding: 3px 12px; border-radius: 999px; font: 700 15px var(--font-body); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; vertical-align: middle; }
+.org.disa { background: #3B8FD8; color: #fff; }
+.org.pub { background: #23955A; color: #fff; }
+.org.hip { background: var(--y); color: var(--navy); }
+.orgs { position: absolute; right: var(--pad); top: 70px; display: flex; gap: 10px; align-items: center; font: 600 17px var(--font-body); color: var(--mute); }
+
+/* ===========================================
+   DIAPOSITIVA · SE PAGA SOLA (resultado económico)
+   =========================================== */
+.s-ec .base { position: absolute; left: var(--pad); top: 262px; font: 600 24px var(--font-body); color: var(--soft); display: flex; gap: 14px; align-items: center; }
+.s-ec .base b { color: #fff; }
+.s-ec .eq { position: absolute; left: var(--pad); top: 322px; width: 1680px; display: grid; grid-template-columns: 1fr 70px 1fr 70px 1.1fr; align-items: stretch; }
+.s-ec .op { display: grid; place-items: center; font: 800 76px var(--font-display); color: var(--y); }
+.s-ec .card { background: #fff; color: var(--ink); border-radius: 24px; padding: 22px 26px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 30px 70px rgba(0, 0, 0, .4); }
+.s-ec .card h5 { font: 700 18px var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--disa); }
+.s-ec .card .led { font-size: 84px; align-self: flex-start; }
+.s-ec .card p { font: 500 22px/1.3 var(--font-body); color: #3c4a5c; }
+.s-ec .card.res { background: var(--y); color: var(--navy); }
+.s-ec .card.res h5 { color: var(--navy); }
+.s-ec .card.res p { color: var(--navy); }
+.s-ec .card .orgrow { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.s-ec .be { position: absolute; left: var(--pad); top: 640px; width: 1010px; }
+.s-ec h4 { font: 700 18px var(--font-body); letter-spacing: .16em; color: #8fb3da; margin-bottom: 12px; }
+.s-ec .ber { display: grid; grid-template-columns: 330px 1fr 230px; align-items: center; gap: 18px; height: 62px; border-bottom: 2px solid var(--line); font: 500 22px var(--font-body); color: var(--soft); }
+.s-ec .ber:last-child { border-bottom: 0; }
+.s-ec .ber b { color: #fff; font-weight: 600; }
+.s-ec .ber .r { font: 800 italic 30px var(--font-display); text-align: right; }
+.s-ec .ber .r.lose { color: #ff8f73; } .s-ec .ber .r.even { color: #fff; } .s-ec .ber .r.win { color: #6fd39b; }
+.s-ec .ber.key { background: rgba(253, 197, 40, .1); border-radius: 10px; padding: 0 12px; margin: 0 -12px; }
+.s-ec .side { position: absolute; right: var(--pad); top: 640px; width: 620px; display: flex; flex-direction: column; gap: 14px; }
+.s-ec .box { border-radius: 18px; padding: 16px 22px; background: var(--card); border: 2px solid var(--line); font: 500 21px/1.38 var(--font-body); color: var(--soft); }
+.s-ec .box b { color: #fff; font-weight: 600; }
+.s-ec .box h5 { font: 800 italic 30px/1 var(--font-display); color: var(--y); margin-bottom: 6px; }
+.s-ec .box.pilot { border-color: var(--y); background: rgba(253, 197, 40, .08); }
+
+/* ===========================================
+   DIAPOSITIVA · ASÍ LO CALCULAMOS (metodología)
+   =========================================== */
+.s-mt .cols { position: absolute; left: var(--pad); top: 262px; width: 1680px; display: grid; grid-template-columns: 1.22fr 1fr 1fr; gap: 24px; }
+.s-mt .col { background: #fff; color: var(--ink); border-radius: 24px; padding: 22px 26px 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 30px 70px rgba(0, 0, 0, .4); }
+.s-mt .col h5 { display: flex; gap: 12px; align-items: center; font: 800 italic 34px/1 var(--font-display); color: var(--navy); }
+.s-mt .col h5 span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: var(--y); font-size: 28px; flex: none; }
+.s-mt .col .sub { font: 500 19px/1.3 var(--font-body); color: #5D6878; }
+.s-mt .mr { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; padding: 7px 0; border-bottom: 2px solid #e3e7ee; font: 500 20px/1.3 var(--font-body); color: #3c4a5c; }
+.s-mt .mr b { font: 700 21px var(--font-body); color: var(--navy); white-space: nowrap; }
+.s-mt .mr small { display: block; font-size: 16px; color: #5D6878; margin-top: 2px; }
+.s-mt .mr.tot { border-bottom: 0; border-top: 3px solid var(--navy); margin-top: 2px; }
+.s-mt .mr.tot b, .s-mt .mr.tot { color: var(--navy); font-weight: 700; }
+.s-mt .out { margin-top: auto; background: var(--navy); color: #fff; border-radius: 16px; padding: 12px 18px; display: flex; align-items: center; gap: 16px; font: 500 19px/1.3 var(--font-body); }
+.s-mt .out .led { font-size: 48px; padding: 4px 14px 1px; }
+.s-mt .out b { color: var(--y); }
+.s-mt .orgrow { display: flex; gap: 8px; flex-wrap: wrap; }
+.s-mt .sc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
+.s-mt .sc div { text-align: center; border-radius: 12px; padding: 8px 4px; background: #eef3fa; font: 600 16px var(--font-body); color: #5D6878; letter-spacing: .06em; text-transform: uppercase; }
+.s-mt .sc div b { display: block; font: 800 italic 40px/1 var(--font-display); color: var(--navy); letter-spacing: 0; margin-top: 2px; }
+.s-mt .sc div.on { background: var(--y); color: var(--navy); }
+.s-mt .nota { position: absolute; left: var(--pad); top: 880px; width: 1680px; font: 500 20px/1.4 var(--font-body); color: var(--soft); }
+.s-mt .nota b { color: #fff; }
+
+/* ===========================================
+   DIAPOSITIVA · RIESGOS Y CÓMO LOS CONTROLAMOS
+   =========================================== */
+.s-rk .grid { position: absolute; left: var(--pad); top: 262px; width: 1680px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.s-rk .rc { border-radius: 22px; padding: 20px 24px 18px; background: var(--card); border: 2px solid var(--line); display: flex; flex-direction: column; gap: 10px; min-height: 318px; }
+.s-rk .rc .top { display: flex; gap: 14px; align-items: center; }
+.s-rk .rc .led { font-size: 40px; padding: 4px 12px 1px; min-width: 64px; text-align: center; }
+.s-rk .rc h5 { font: 800 italic 32px/1.02 var(--font-display); color: #fff; }
+.s-rk .rc .q { font: 500 italic 19px/1.3 var(--font-body); color: var(--mute); }
+.s-rk .rc ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.s-rk .rc li { font: 500 20px/1.32 var(--font-body); color: var(--soft); padding-left: 22px; position: relative; }
+.s-rk .rc li::before { content: "✓"; position: absolute; left: 0; color: var(--y); font-weight: 700; }
+.s-rk .rc li b { color: #fff; font-weight: 600; }
+.s-rk .rc .tags { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.s-rk .tg { display: inline-block; padding: 3px 12px; border-radius: 999px; font: 700 15px var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+.s-rk .tg.mvp { background: #23955A; color: #fff; }
+.s-rk .tg.pil { background: var(--y); color: var(--navy); }
+.s-rk .tg.f2 { background: #3B8FD8; color: #fff; }
+.s-rk .stop { position: absolute; left: var(--pad); top: 958px; width: 1680px; display: none; }
+.s-rk .legend { position: absolute; right: var(--pad); top: 70px; display: flex; gap: 10px; align-items: center; font: 600 17px var(--font-body); color: var(--mute); }
+
+/* ===========================================
+   DIAPOSITIVA · EL PANEL DEL PILOTO (captura + panel en directo)
+   =========================================== */
+.s-pn .frame { position: absolute; left: var(--pad); top: 252px; width: 1248px; height: 702px; border-radius: 22px; overflow: hidden; border: 3px solid rgba(255,255,255,.2); box-shadow: 0 34px 70px -24px rgba(0,0,0,.7); background: #0a2543; }
+.s-pn .frame img, .s-pn .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; display: block; }
+.s-pn .frame iframe { opacity: 0; transition: opacity .4s; }
+.s-pn .frame.live iframe { opacity: 1; }
+.s-pn .frame .badge { position: absolute; right: 18px; bottom: 16px; z-index: 2; display: none; align-items: center; gap: 8px; padding: 6px 14px 5px; border-radius: 999px; background: #c0392b; color: #fff; font: 700 15px var(--font-body); letter-spacing: .12em; text-transform: uppercase; pointer-events: none; }
+.s-pn .frame .badge::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #fff; animation: pnBlink 1.2s infinite; }
+.s-pn .frame.live .badge { display: flex; }
+@keyframes pnBlink { 50% { opacity: .2; } }
+.s-pn .side { position: absolute; left: 1408px; top: 252px; width: 392px; height: 702px; display: flex; flex-direction: column; gap: 14px; }
+.s-pn .it { display: flex; gap: 14px; align-items: center; padding: 12px 16px; border-radius: 16px; background: var(--card); border: 2px solid var(--line); }
+.s-pn .it .n { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; background: var(--y); color: var(--navy); font: 800 italic 28px var(--font-display); }
+.s-pn .it b { display: block; font: 800 italic 28px/1 var(--font-display); color: #fff; }
+.s-pn .it span { font: 500 17px/1.3 var(--font-body); color: var(--soft); }
+.s-pn .btns { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.s-pn .btn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 64px; border-radius: 999px; font: 800 italic 26px var(--font-display); text-decoration: none; cursor: pointer; border: 0; }
+.s-pn .btn.go { background: var(--y); color: var(--navy); }
+.s-pn .btn.out { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.35); font-size: 22px; height: 54px; }
+.s-pn .msg { font: 500 15.5px/1.35 var(--font-body); color: var(--mute); text-align: center; min-height: 42px; }
+@media print { .s-pn .frame iframe, .s-pn .frame .badge, .s-pn .btns { display: none !important; } }
+
+/* ===========================================
+   DIAPOSITIVA 13 · LA RUTA Y LOS DATOS
+   =========================================== */
+.s-dt .route { position: absolute; left: var(--pad); top: 320px; width: 1300px; }
+.s-dt .route .led { font-size: 56px; min-width: 150px; }
+.s-dt .flow { position: absolute; left: var(--pad); top: 480px; width: 1300px; display: grid; grid-template-columns: 1fr 50px 1fr 50px 1.15fr; align-items: stretch; }
+.s-dt .col { border-radius: 22px; padding: 20px 22px; background: var(--card); border: 2px solid var(--line); }
+.s-dt .col.mid { background: #fff; color: var(--ink); border-color: #fff; }
+.s-dt .col h5 { font: 800 italic 34px/1 var(--font-display); margin-bottom: 12px; color: #fff; }
+.s-dt .col.mid h5 { color: var(--disa); }
+.s-dt .col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.s-dt .col li { font: 500 20px/1.25 var(--font-body); color: var(--soft); padding: 8px 12px; border-radius: 10px; background: rgba(255, 255, 255, .05); }
+.s-dt .col.mid li { color: var(--ink); background: #eef3fa; }
+.s-dt .col.out li { color: var(--navy); background: var(--y); font-weight: 600; }
+.s-dt .arrow { display: grid; place-items: center; color: var(--y); font: 800 52px var(--font-display); }
+.s-dt .trust { position: absolute; left: var(--pad); top: 830px; width: 1300px; display: flex; gap: 22px; align-items: center; }
+.s-dt .trust .t { font: 500 21px/1.4 var(--font-body); color: var(--soft); }
+.s-dt .trust .t b { color: #fff; }
+.s-dt .phone { --w: 290px; right: 150px; top: 290px; }
+.s-dt .cap { right: 115px; top: 910px; width: 360px; text-align: center; }
+
+/* ===========================================
+   DIAPOSITIVA 14 · CIERRE
+   =========================================== */
+.s-end .loop { position: absolute; left: var(--pad); top: 130px; width: 1680px; display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+.s-end .loop span { padding: 8px 15px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, .25); font: 600 20px var(--font-body); color: var(--soft); }
+.s-end .loop span.y { background: var(--y); color: var(--navy); border-color: var(--y); }
+.s-end .loop i { color: var(--y); font-style: normal; font: 800 26px var(--font-display); }
+.s-end .claim { position: absolute; left: var(--pad); top: 330px; width: 1180px; font: 800 italic 110px/.98 var(--font-display); text-transform: uppercase; }
+.s-end .claim s { text-decoration-thickness: 9px; text-decoration-color: var(--low); color: #7f93ab; }
+.s-end .claim em { font-style: inherit; color: var(--y); }
+.s-end .thanks { position: absolute; left: var(--pad); bottom: 120px; font: 800 italic 60px var(--font-display); }
+.s-end .thanks small { display: block; font: 500 22px var(--font-body); color: var(--mute); font-style: normal; margin-top: 10px; }
+.s-end .totem { right: var(--pad); top: 300px; width: 440px; text-align: center; }
+.s-end .totem .head { justify-content: center; }
+.s-end .totem img.q { width: 320px; margin: 28px auto 8px; display: block; }
+.s-end .totem p { font: 800 italic 32px var(--font-display); color: var(--disa); margin-bottom: 26px; }
+
+/* ===========================================
+   EDICIÓN EN LÍNEA (tecla E) · fuera del escenario
+   =========================================== */
+.edit-hotzone { position: fixed; top: 0; left: 0; width: 80px; height: 80px; z-index: 10000; cursor: pointer; }
+.edit-toggle { position: fixed; top: 16px; left: 16px; z-index: 10001; opacity: 0; pointer-events: none; transition: opacity .3s; border: 0; border-radius: 10px; padding: 10px 14px; background: var(--y); color: var(--navy); font: 700 15px var(--font-body); cursor: pointer; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+body.editing [contenteditable="true"] { outline: 2px dashed rgba(253, 197, 40, .6); outline-offset: 4px; }
+.hint { position: fixed; left: 50%; transform: translateX(-50%); top: 12px; z-index: 1000; font: 500 13px var(--font-body); color: rgba(255, 255, 255, .45); animation: hintOut 1s 6s forwards; }
+@keyframes hintOut { to { opacity: 0; visibility: hidden; } }
+
+/* ===========================================
+   IMPRESIÓN / PDF · todo en su estado final
+   =========================================== */
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .fill-x { transform: none !important; transition: none !important; }
+    .edit-hotzone, .edit-toggle, .hint { display: none !important; }
+    .s-video .vid video { display: none; }
+    .s-video .vid .ph { display: flex; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    /* Fondo ya rasterizado: los degradados y diagonales hacen el PDF muy lento de abrir */
+    .slide { background: url("assets/bg-print.jpg") 0 0 / 1920px 1080px no-repeat !important; }
+    .slide::before { display: none !important; }
+    .s-video { background: #000 !important; }
+}
+</style>
+</head>
+<body>
+<div class="edit-hotzone"></div>
+<button class="edit-toggle" id="editToggle" title="Modo edición (E)">✎ Editar</button>
+<div class="hint">← → navegar · P notas del orador · F pantalla completa</div>
+
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- =====================================================
+     1 · PORTADA
+     ===================================================== -->
+<section class="slide s-cover" data-nofoot
+    data-speaker="Ponente" data-time="15">
+    <div class="eyebrow reveal">Hackathon Talento Canario · Reto DISA 2035</div>
+    <h1 class="reveal" style="--d:.1s">DISA <span>GO</span></h1>
+    <p class="claim reveal" style="--d:.25s">No gamificamos <s>echar más gasolina</s>.<br>Gamificamos <em>elegir DISA</em>.</p>
+    <div class="bat reveal" style="--d:.35s">
+        <div class="seg seg-a fill-x" style="--w:33;--d:.6s"></div>
+        <div class="seg seg-b fill-x" style="--w:33;--d:.8s"></div>
+        <div class="seg seg-c fill-x" style="--w:13;--d:1s"></div>
+        <div class="seg hatch fill-x" style="--w:10;--d:1.2s"></div>
+    </div>
+    <div class="batlab reveal" style="--d:1.3s">100%</div>
+    <div class="team reveal" style="--d:.4s">Daniel Perdomo Medina · Amado Artiles Rodríguez · Pablo Martínez Suárez · Carlos Falcón Brito · Daniel Rodríguez Alonso</div>
+    <div class="totem reveal" style="--d:.2s">
+        <div class="head"><img src="assets/brand/disa-wordmark-white.png" alt="DISA"></div>
+        <div class="row"><b>Batería</b><span class="led">100%</span></div>
+        <div class="row"><b>Racha</b><span class="led">52</span></div>
+        <div class="row"><b>Crew</b><span class="led">3/3</span></div>
+        <div class="qrrow"><img src="assets/qr-mvp.png" alt="QR del MVP"><span>Escanead y vivid el año de Lucía<small>disa-go-mvp.vercel.app</small></span></div>
+    </div>
+</section>
+
+<!-- =====================================================
+     2 · VÍDEO · el año de Lucía (1:58, con locución)
+     ===================================================== -->
+<section class="slide s-video" data-nofoot
+    data-speaker="Ponente" data-time="120">
+    <div class="vid" id="videoBox">
+        <video id="deckVideo" src="assets/video/disa-go.mp4" poster="assets/video/disa-go-poster.jpg" preload="auto" playsinline></video>
+        <div class="ph"><div class="play"></div><b>El año de Lucía</b><span>Vídeo · 1:58</span></div>
+    </div>
+</section>
+
+<!-- =====================================================
+     2 · YA CONOCÉIS EL PROBLEMA (datos del reto, resumidos)
+     ===================================================== -->
+<section class="slide s-gz" data-source="Fuente: DISA, presentación del reto DISA 2035 (tipología de cliente 2026 y AICE)"
+    data-speaker="Ponente" data-time="30">
+    <div class="eyebrow reveal">El punto de partida</div>
+    <h2 class="title reveal" style="--d:.1s">Ya conocéis el problema: <em>la Gen Z todavía no ha elegido DISA.</em></h2>
+    <div class="kpis">
+        <div class="kpi reveal" style="--d:.2s"><div class="h">Mi Energía DISA</div><div class="b"><span class="led">5 %</span><p>de los usuarios tiene <b>de 15 a 24 años</b></p></div></div>
+        <div class="kpi reveal" style="--d:.3s"><div class="h">Cuando llega</div><div class="b"><span class="led">56 %</span><p>de la Gen Z de la app <b>ya compra</b></p></div></div>
+        <div class="kpi reveal" style="--d:.4s"><div class="h">El mercado · 2010–2025</div><div class="b"><span class="led">+2.927</span><p>estaciones <b>low-cost</b>; los grandes operadores, −497</p></div></div>
+    </div>
+    <p class="say reveal" style="--d:.55s">En precio no vamos a ganar. <em>El reto es captar y retener.</em></p>
+</section>
+
+<!-- =====================================================
+     3 · EVIDENCIA EXTERNA · 4 DATOS → 4 DECISIONES
+     ===================================================== -->
+<section class="slide s-ev" data-source="Fuentes: Vontier Loyalty Survey, ene. 2026 (601 conductores de EE. UU.; 49 %: 53 Gen Z, p. 7; 54 %: 146 socios, p. 12) · +33 %: NACS Daily, ago. 2025 (Rovertown, dato de proveedor) · Deloitte Gen Z and Millennial Survey 2026 (44 países) · McKinsey, nov. 2024 (5 países, España incluida)"
+    data-speaker="Ponente" data-time="50">
+    <div class="eyebrow reveal">Qué hace volver a la Gen Z · datos de fuera de DISA</div>
+    <h2 class="title reveal" style="--d:.1s">Cuatro datos <em>diseñaron DISA GO.</em></h2>
+    <div class="totem reveal" style="--d:.2s">
+        <div class="head"><span>Dato → decisión</span><small>Muestras de EE. UU. y datos de proveedor: indicativos</small></div>
+        <div class="erow"><span class="led">49 %</span><div class="lab">de los conductores Gen Z dice que pagar más rápido habría mejorado su última visita<small>Vontier Loyalty Survey, ene. 2026, p. 7 · 53 conductores Gen Z, EE. UU.</small></div><div class="arr">→</div><div class="dec"><b>Pagar en el surtidor</b>Con el Pago móvil que ya tenéis, ahora con un motivo para usarlo cada semana</div></div>
+        <div class="erow"><span class="led">+33 %</span><div class="lab">usuarios activos Gen Z a 90 días en apps de gasolineras que añadieron gamificación<small>NACS Daily, ago. 2025 · Rovertown, dato de proveedor</small></div><div class="arr">→</div><div class="dec"><b>Batería y racha semanales</b>Un reto cada semana, no puntos a fin de año</div></div>
+        <div class="erow"><span class="led">N.º 1</span><div class="lab">preocupación de la Gen Z: el coste de vida, por 5.º año seguido. El 89&nbsp;% de la Gen Z europea, España incluida, recorta gastos<small>Deloitte Gen Z and Millennial Survey 2026 · McKinsey, nov. 2024</small></div><div class="arr">→</div><div class="dec"><b>Ahorro visible en euros</b>«Este mes has ahorrado 3,40 €», cada semana</div></div>
+        <div class="erow"><span class="led">54 %</span><div class="lab">de los socios de programas de fidelización quiere café o snacks gratis; entre la Gen Z, el 70 %<small>Vontier Loyalty Survey, ene. 2026, p. 12 · 146 socios, EE. UU.</small></div><div class="arr">→</div><div class="dec"><b>El café como recompensa</b>Café de bienvenida; el café también llena la batería</div></div>
+    </div>
+</section>
+
+<!-- =====================================================
+     4 · CONOCE A LUCÍA
+     ===================================================== -->
+<section class="slide s-lu" data-source="Persona ilustrativa construida con los datos del reto"
+    data-speaker="Ponente" data-time="25">
+    <div class="eyebrow reveal">Nuestra protagonista</div>
+    <h2 class="title reveal" style="--d:.1s">Lucía reposta donde sea más barato. <em>No tiene gasolinera favorita.</em></h2>
+    <div class="who reveal" style="--d:.2s">
+        <div class="av">L</div>
+        <p><b>Lucía, 21</b>Gran Canaria · conduce el coche de su madre</p>
+    </div>
+    <div class="qf reveal" style="--d:.3s">
+        <div><span>QUIERE</span>Repostar rápido, gastar poco y hacer planes con sus amigos</div>
+        <div><span>LE FRUSTRA</span>Las colas en caja y las apps de puntos que no entiende</div>
+    </div>
+    <div class="doors reveal" style="--d:.45s">
+        <h4>CINCO PUERTAS DE ENTRADA, UN MISMO BUCLE</h4>
+        <div class="row5">
+            <div class="main"><b>Crew</b>Una amiga la invita por WhatsApp</div>
+            <div><b>Rookie</b>QR de su autoescuela al aprobar</div>
+            <div><b>Cafetería</b>Sin coche, con su Crew</div>
+            <div><b>Recarga</b>Si conduce un eléctrico</div>
+            <div><b>App actual</b>Ya está en Mi Energía DISA</div>
+        </div>
+    </div>
+    <figure class="phone reveal" style="--d:.3s"><img src="assets/capturas/04-inicio-mi-energia.jpg" alt="Inicio de Mi Energía DISA con la tarjeta DISA GO"></figure>
+    <p class="cap reveal" style="--d:.5s"><b>No es otra app</b>DISA GO vive dentro de Mi Energía DISA</p>
+</section>
+
+<!-- =====================================================
+     5 · ACTO 1 · ELEGIR DISA
+     ===================================================== -->
+<section class="slide s-a1" data-source="Capturas del MVP · disa-go-mvp.vercel.app · 49 %: Vontier Loyalty Survey, ene. 2026, p. 7 (53 conductores Gen Z, EE. UU.)"
+    data-speaker="Ponente" data-time="45">
+    <div class="eyebrow reveal">Acto 1 de 3 <span class="acts"><span class="on">Elegir DISA</span><span>Volver</span><span>Seguir conectada</span></span></div>
+    <h2 class="title reveal" style="--d:.1s">Una amiga la invita. <em>Reposta y se va sin pasar por caja.</em></h2>
+    <div class="left">
+        <div class="chips reveal" style="--d:.2s"><span class="chip">01 · Onboarding en 3 pasos</span><span class="chip">02 · Estación y matrícula</span><span class="chip">03 · Pago en el surtidor</span></div>
+        <div class="dd reveal" style="--d:.35s"><span class="led sm">49 %</span><div class="t"><b>Quiere pagar más rápido</b><i>Decisión:</i> el Pago móvil que ya existe se conecta a la batería: pagar en el surtidor suma. (Vontier, ene. 2026)</div></div>
+        <div class="dd reveal" style="--d:.45s"><span class="led sm">2</span><div class="t"><b>Pasos en vez de 4</b>Low-cost: repostar, ir a caja, cola y pagar. <i>DISA GO: repostar e irse.</i></div></div>
+        <div class="dd reveal" style="--d:.55s"><span class="led sm">+17</span><div class="t"><b>Puntos de siempre</b>Los puntos y la batería, en el mismo recibo. <i>No tocamos el programa de puntos.</i></div></div>
+    </div>
+    <p class="cap reveal" style="left:780px;--d:.3s"><b>Día 0</b>«Nos faltas tú para llegar a 3»</p>
+    <figure class="phone reveal" style="left:780px;--d:.3s"><img src="assets/capturas/01-whatsapp-invitacion.jpg" alt="WhatsApp de Marta invitando a Lucía a su Crew"></figure>
+    <p class="cap reveal" style="left:1120px;--d:.45s"><b>Día 2 · Llega</b>Estación y matrícula detectadas</p>
+    <figure class="phone reveal" style="left:1120px;--d:.45s"><img src="assets/capturas/05-estacion-detectada.jpg" alt="Estación detectada en DISA Alcaravaneras"></figure>
+    <p class="cap reveal" style="left:1460px;--d:.6s"><b>Se va</b>Sin caja · batería al 67 %</p>
+    <figure class="phone reveal" style="left:1460px;--d:.6s"><img src="assets/capturas/07-pago-sin-caja.jpg" alt="Pago completado sin pasar por caja"></figure>
+</section>
+
+<!-- =====================================================
+     6 · ACTO 2 · BATERÍA SEMANAL
+     ===================================================== -->
+<section class="slide s-bt" data-source="Batería: valores de diseño del MVP · +33 %: NACS Daily, ago. 2025 (Rovertown, dato de proveedor) · Waylet: Repsol, mar. 2026 · Gow: Moeve, abr. 2026"
+    data-speaker="Ponente" data-time="45">
+    <div class="eyebrow reveal">Acto 2 de 3 <span class="acts"><span>Elegir DISA</span><span class="on">Volver</span><span>Seguir conectada</span></span></div>
+    <h2 class="title reveal" style="--d:.1s">Los puntos son dinero. <em>La batería es hábito.</em></h2>
+    <div class="bars reveal" style="--d:.2s" id="batteryBars"><h4>QUÉ LLENA LA BATERÍA DE LA SEMANA · CADA SERVICIO SUMA UNA VEZ</h4></div>
+    <div class="cmp reveal" style="--d:.5s">
+        <div><h5>Puntos Mi Energía DISA</h5>Miden cuánto gastas. Se acumulan y se canjean. <b style="color:#fff">Se copian: Waylet (10 M de usuarios) y Gow (más de 4 M) ya lo hacen.</b></div>
+        <div class="go"><h5>Batería DISA GO</h5>Mide si vienes. Se vacía el lunes y desbloquea tu recompensa. <b style="color:#fff">Ahorro en euros: «Este mes has ahorrado 3,40 €».</b></div>
+    </div>
+    <figure class="phone reveal" style="--d:.3s"><img src="assets/capturas/08-bateria-semanal.jpg" alt="Batería semanal al 67 %"></figure>
+    <div class="rules">
+        <div class="reveal" style="--d:.45s"><b>70 L = 20 L</b>Gana quien viene, no quien más gasta</div>
+        <div class="reveal" style="--d:.55s"><b>+33 % Gen Z activa</b>en apps con retos semanales (Rovertown, vía NACS, 2025)</div>
+        <div class="reveal" style="--d:.65s"><b>Combo cesta +10 %</b>Repostar y comprar en tienda en la misma visita</div>
+        <div class="reveal" style="--d:.75s"><span class="chip">04 · Batería semanal</span></div>
+    </div>
+</section>
+
+<!-- =====================================================
+     7 · ACTO 2 · DISA CREW
+     ===================================================== -->
+<section class="slide s-cr" data-source="Interacción, 66 % de los motivos de uso de redes (IAB Spain y Elogia, 2025) · Recompensas: valores de diseño"
+    data-speaker="Ponente" data-time="45">
+    <div class="eyebrow reveal">Acto 2 de 3 <span class="acts"><span>Elegir DISA</span><span class="on">Volver</span><span>Seguir conectada</span></span></div>
+    <h2 class="title reveal" style="--d:.1s">Su Crew la está esperando. <em>Nadie gana si falta uno.</em></h2>
+    <figure class="phone reveal" style="left:120px;--d:.2s"><img src="assets/capturas/10-crew-3-de-3.jpg" alt="Crew 3 de 3, meta cumplida"></figure>
+    <figure class="phone reveal" style="left:470px;top:360px;--d:.35s"><img src="assets/capturas/15-crew-a-tope.jpg" alt="Crew a tope: todos al 100 %"></figure>
+    <div class="goals">
+        <div class="goal reveal" style="--d:.3s"><span class="led">1</span><div><h5>Meta 1 · Todos pasáis</h5><p>Cada uno viene al menos una vez esa semana → <b>recompensa pequeña e igual para todos</b> (lavado exprés, café…).</p></div></div>
+        <div class="goal reveal" style="--d:.45s"><span class="led">2</span><div><h5>Meta 2 · Crew a tope</h5><p>Todos llenáis la batería al 100 % → <b>un plan con un partner</b> para toda la Crew (en el MVP, entradas de cine).</p></div></div>
+        <div class="priv reveal" style="--d:.6s">
+            <div class="yes"><span>✓ TUS AMIGOS VEN</span>Si has venido, tu batería y tu racha</div>
+            <div class="no"><span>✕ NUNCA VEN</span>Euros, litros, compras, estación ni hora</div>
+        </div>
+        <div class="dd reveal" style="--d:.7s"><span class="led sm">66 %</span><div class="t"><b>Interacción en redes</b>De 2 a 5 personas, sin rankings. <i>Los amigos no se trasladan a otra gasolinera: un coste de cambio social.</i></div></div>
+    </div>
+</section>
+
+<!-- =====================================================
+     8 · ACTO 3 · SEGUIR CONECTADA
+     ===================================================== -->
+<section class="slide s-a3" data-source="Hitos y cifras de Mi año: valores de diseño del MVP · 54 %: Vontier Loyalty Survey, ene. 2026, p. 12 (146 socios de programas de fidelización, EE. UU.)"
+    data-speaker="Ponente" data-time="40">
+    <div class="eyebrow reveal">Acto 3 de 3 <span class="acts"><span>Elegir DISA</span><span>Volver</span><span class="on">Seguir conectada</span></span></div>
+    <h2 class="title reveal" style="--d:.1s">Hay otra gasolinera al lado. <em>Elige DISA igual.</em></h2>
+    <div class="left">
+        <p class="quote reveal" style="--d:.2s">«Voy a la DISA, que ahí tengo la racha y a mi Crew.»<small>Lucía, un año después</small></p>
+        <div class="hitos reveal" style="--d:.35s">
+            <h4>RACHA DISA · HITOS EN SEMANAS SEGUIDAS · COMODÍN MENSUAL</h4>
+            <div class="row4">
+                <div><span class="led">4</span>Lavado completo</div>
+                <div><span class="led">12</span>Plan con un partner</div>
+                <div><span class="led">26</span>Recompensa premium</div>
+                <div><span class="led">52</span>Insignia Año completo</div>
+            </div>
+        </div>
+        <div class="dd reveal" style="--d:.5s"><span class="led sm">54 %</span><div class="t"><b>Quiere café o snacks gratis (70 % de la Gen Z)</b>Nayra, sin carné, entra por la cafetería y el café llena su batería. <i>DISA Rookie capta el hábito antes de que exista.</i></div></div>
+    </div>
+    <p class="cap reveal" style="left:880px;--d:.3s"><b>Semana 4</b>Primer hito de racha</p>
+    <figure class="phone reveal" style="left:880px;--d:.3s"><img src="assets/capturas/11-racha-4-semanas.jpg" alt="Racha de 4 semanas"></figure>
+    <p class="cap reveal" style="left:1200px;--d:.45s"><b>Año 1</b>52 semanas · 81 visitas</p>
+    <figure class="phone reveal" style="left:1200px;--d:.45s"><img src="assets/capturas/17-mi-ano.jpg" alt="Resumen Mi año"></figure>
+    <p class="cap reveal" style="left:1520px;--d:.6s"><b>Nayra, 17 · Rookie</b>Aprueba y recibe su pack</p>
+    <figure class="phone reveal" style="left:1520px;--d:.6s"><img src="assets/capturas/19-rookie-pack.jpg" alt="Pack DISA Rookie de Nayra"></figure>
+</section>
+
+<!-- =====================================================
+     9 · UX JOURNEY (curva SVG generada por JS)
+     ===================================================== -->
+<section class="slide s-jn" data-source="Curva ilustrativa (no medida) · Etapas del recorrido de Lucía en el MVP"
+    data-speaker="Ponente" data-time="20">
+    <div class="eyebrow reveal">El viaje completo</div>
+    <span class="chip reveal">04 · UX Journey</span>
+    <h2 class="title reveal" style="--d:.1s">El momento de la verdad es elegir. <em>Con DISA GO, la curva no cae.</em></h2>
+    <div class="panel reveal" style="--d:.2s">
+        <div class="bands">
+            <div style="background:var(--y);color:var(--navy)">Elegir DISA</div>
+            <div style="background:var(--b2)">Volver</div>
+            <div style="background:var(--ok)">Seguir</div>
+        </div>
+        <div class="stages">
+            <div><b>Descubre</b>Una amiga la invita a su Crew</div>
+            <div><b>Se une</b>Onboarding en 3 pasos</div>
+            <div><b>Elige</b>DISA frente a la low-cost</div>
+            <div><b>Paga</b>Desde la app, sin caja</div>
+            <div><b>Progresa</b>Batería y racha</div>
+            <div><b>Cumple</b>Crew a tope</div>
+            <div><b>Se queda</b>Hitos y año completo</div>
+        </div>
+        <div id="chartJourney"></div>
+        <div class="legend"><span><i></i>Con DISA GO</span><span><i class="today"></i>Hoy</span><span class="note">Curva ilustrativa: hoy el valle está en la caja; con DISA GO el pico llega con la Crew</span></div>
+    </div>
+</section>
+
+<!-- =====================================================
+     10 · LO QUE HEMOS CAMBIADO CON VUESTRO FEEDBACK
+     ===================================================== -->
+<section class="slide s-fb" data-source="Sesión de validación con DISA · todo lo de esta diapositiva se puede ver en el MVP"
+    data-speaker="Ponente" data-time="30">
+    <div class="eyebrow reveal">Vuestro feedback</div>
+    <h2 class="title reveal" style="--d:.1s">Nos pedisteis cinco cosas. <em>Ya están en el MVP.</em></h2>
+    <div class="rows">
+        <div class="fr reveal" style="--d:.2s"><div class="ask">Explicar más la DISA Crew</div><div class="arr">→</div><div class="ans"><b>Dos metas:</b> todos pasáis (recompensa igual para todos) y Crew a tope (plan con un partner).</div></div>
+        <div class="fr reveal" style="--d:.3s"><div class="ask">Que pagar en el surtidor no vacíe la tienda</div><div class="arr">→</div><div class="ans"><b>Combo cesta +10 %</b>, la tarjeta «¿Pasas por la tienda?» y recompensas que se recogen dentro.</div></div>
+        <div class="fr reveal" style="--d:.4s"><div class="ask">Puntos por combustible, aditivos y cantidad<small>No caducan</small></div><div class="arr">→</div><div class="ans"><b>Intactos:</b> salen en el recibo, separados de la batería, con recordatorios.</div></div>
+        <div class="fr reveal" style="--d:.5s"><div class="ask">Ofertas personalizadas</div><div class="arr">→</div><div class="ans"><b>Recompensas y misiones «Para ti»</b> según el perfil: Lucía, descuento en carburante; Álex, kWh; Nayra, café.</div></div>
+        <div class="fr reveal" style="--d:.6s"><div class="ask">Viabilidad del rastreo</div><div class="arr">→</div><div class="ans"><b>Matrícula voluntaria</b>, solo en estaciones piloto, plan B manual y pantalla de privacidad.</div></div>
+    </div>
+    <figure class="phone reveal" style="--d:.4s"><img src="assets/capturas/14-bateria-llena-crew-a-tope.jpg" alt="Batería al 100 % con el combo de tienda"></figure>
+    <p class="cap reveal" style="--d:.6s"><b>Combo de tienda</b>Repostaje + tienda = batería al 100 %</p>
+</section>
+
+<!-- =====================================================
+     12 · PROBADLO · QR DEL MVP
+     ===================================================== -->
+<section class="slide s-vq" data-nofoot
+    data-speaker="Ponente" data-time="25">
+    <div class="eyebrow reveal">El MVP, en vuestro móvil</div>
+    <h2 class="title reveal" style="--d:.1s;width:1100px">Ahora, <em>probadlo vosotros.</em></h2>
+    <p class="cap reveal" style="left:120px;--d:.2s"><b>Lucía</b>Su año completo, en 16 pasos</p>
+    <figure class="phone reveal" style="left:120px;--d:.2s"><img src="assets/capturas/16-elegir-recompensa.jpg" alt="Lucía elige su recompensa"></figure>
+    <p class="cap reveal" style="left:430px;--d:.3s"><b>Álex · eléctrico</b>La recarga cuenta igual</p>
+    <figure class="phone reveal" style="left:430px;--d:.3s"><img src="assets/capturas/20-alex-electrico.jpg" alt="Álex recarga en DISA Chil"></figure>
+    <p class="cap reveal" style="left:740px;--d:.4s"><b>Nayra · Rookie</b>Entra sin carné</p>
+    <figure class="phone reveal" style="left:740px;--d:.4s"><img src="assets/capturas/18-rookie-escanear.jpg" alt="Nayra escanea el QR de su autoescuela"></figure>
+    <p class="note2 reveal" style="--d:.5s"><b>Unos 3 minutos.</b> Todo está simulado, sin backend: cada móvil empieza de cero.</p>
+    <div class="totem reveal" style="--d:.3s">
+        <div class="head">MVP · Escanead aquí</div>
+        <img class="qrbig" src="assets/qr-mvp.png" alt="QR del MVP">
+        <div class="url">disa-go-mvp.vercel.app</div>
+        <p>El año de Lucía en 16 pasos. También podéis ser Álex o Nayra.</p>
+    </div>
+</section>
+
+<!-- =====================================================
+     12 · VIABILIDAD · FASES + KPIs
+     ===================================================== -->
+<section class="slide s-vi" data-source="Índice Gen Z: DISA, reto DISA 2035 · Cargador de 150 kW: ICCT, 2019 (unos 75.000 $ por equipo, sin conexión a la red)"
+    data-speaker="Ponente" data-time="40">
+    <div class="eyebrow reveal">Viabilidad</div>
+    <h2 class="title reveal" style="--d:.1s">Primero software. <em>Y empezamos en Canarias.</em></h2>
+    <div class="ph3">
+        <div class="ph on reveal" style="--d:.2s"><div class="top"><span class="led">F1</span><h5>Canarias · solo software</h5></div><p>Batería, racha, Crew y Rookie sobre los puntos y el pago que ya existen. <b>Valida: ¿sube la frecuencia de la Gen Z?</b></p><div class="tag">43 % de la Gen Z de la app · índice 133</div></div>
+        <div class="ph reveal" style="--d:.3s"><div class="top"><span class="led">F2</span><h5>La península, sobre la red Shell</h5></div><p>Mecánica igual, con la marca que DISA acuerde con Shell. Empezando por Madrid. <b>Valida: ¿se repite fuera de Canarias?</b></p><div class="tag">Madrid: 14 % de la Gen Z en el 10 % de la red</div></div>
+        <div class="ph reveal" style="--d:.4s"><div class="top"><span class="led">F3</span><h5>Matrícula en piloto</h5></div><p>Cámaras e integración con surtidores, solo en estaciones de alto tráfico. <b>Valida: lectura correcta frente a manual.</b></p><div class="tag">La única inversión grande</div></div>
+    </div>
+    <div class="band dd reveal" style="--d:.5s"><span class="led sm">≈75.000&nbsp;$</span><div class="t"><b>Un cargador rápido de 150 kW, sin contar la conexión a la red (ICCT)</b>La infraestructura cuesta. <i>Primero aprendemos con software y datos; después invertimos solo donde los datos lo justifiquen.</i></div></div>
+    <div class="kpi reveal" style="--d:.6s">
+        <h4>LO QUE MEDIMOS (NO SON LITROS), SIEMPRE FRENTE A ESTACIONES DE CONTROL</h4>
+        <div class="k4">
+            <div><b>Retorno</b>a 30, 60 y 90 días</div>
+            <div><b>Retención</b>con Crew frente a sin Crew</div>
+            <div><b>Racha</b>% que la mantiene</div>
+            <div><b>Margen</b>por cada € de recompensa</div>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================
+     13b · SE PAGA SOLA (escenario económico · resultado)
+     Cálculo completo en ESCENARIO_ECONOMICO.md y modelo_economico.py
+     ===================================================== -->
+<section class="slide s-ec" data-source="Usuarios y Gen Z: DISA, reto DISA 2035 · Margen: 10 cts/l = 1/3 del margen bruto de DISA Península en gasolina 95 (CNMC, boletín de agosto de 2026: 32,3 cts/l, media ene–ago) · Coste de recompensas, % de activos y tienda: hipótesis del equipo"
+    data-speaker="Ponente" data-time="45">
+    <div class="eyebrow reveal">Viabilidad · los números</div>
+    <div class="orgs reveal"><span class="org disa">Dato DISA</span><span class="org pub">Fuente pública</span><span class="org hip">Hipótesis nuestra</span></div>
+    <h2 class="title reveal" style="--d:.1s">Se paga sola si cada joven <em>viene 1,2 veces más al mes.</em></h2>
+    <p class="base reveal" style="--d:.15s"><span class="org disa">Dato DISA</span> En Canarias: <b>21.500 usuarios Gen Z</b> en la app · ≈ 12.000 ya compran</p>
+    <div class="eq">
+        <div class="card reveal" style="--d:.2s"><h5>Cuesta</h5><span class="led">2,50&nbsp;€</span><p>al mes por joven activo, en recompensas (cafés, lavados, un plan con partner)</p><div class="orgrow"><span class="org hip">Hipótesis</span></div></div>
+        <div class="op reveal" style="--d:.25s">÷</div>
+        <div class="card reveal" style="--d:.3s"><h5>Deja</h5><span class="led">2,05&nbsp;€</span><p>de margen por cada visita: 17 L a 10 cts/l, más algo de tienda</p><div class="orgrow"><span class="org pub">CNMC</span><span class="org hip">Hipótesis</span></div></div>
+        <div class="op reveal" style="--d:.35s">=</div>
+        <div class="card res reveal" style="--d:.4s"><h5>Punto de equilibrio</h5><span class="led">1,2</span><p><b>visitas extra al mes</b> por joven para cubrir el coste. Prudente 2,6 · optimista 0,7</p></div>
+    </div>
+    <div class="be reveal" style="--d:.5s">
+        <h4>SI CADA JOVEN ACTIVO VIENE… (POR JOVEN Y MES)</h4>
+        <div class="ber"><span><b>Igual que antes</b> (0 extra)</span><span>0 € de margen nuevo − 2,50 €</span><span class="r lose">pierde 2,50 €</span></div>
+        <div class="ber"><span><b>+0,5 visitas</b> al mes</span><span>1,03 € − 2,50 €</span><span class="r lose">pierde 1,47 €</span></div>
+        <div class="ber key"><span><b>+1,2 visitas</b> al mes</span><span>2,46 € − 2,50 €</span><span class="r even">queda en paz</span></div>
+        <div class="ber"><span><b>+2 visitas</b> al mes</span><span>4,10 € − 2,50 €</span><span class="r win">gana 1,60 €</span></div>
+    </div>
+    <div class="side">
+        <div class="box reveal" style="--d:.6s"><h5>Cliente nuevo de la low-cost</h5>Todas sus visitas son nuevas: con 2 al mes deja <b>4,10 €</b> frente a <b>2,50 €</b> de coste. <b>Rentable desde el primer mes.</b></div>
+        <div class="box pilot reveal" style="--d:.7s"><h5>Probarlo: ≈ 3.900 €</h5>20 estaciones + 20 de control · 12 semanas · ≈ 520 jóvenes activos. <b>Sabremos si vienen más antes de invertir en grande.</b></div>
+    </div>
+</section>
+
+<!-- =====================================================
+     13c · ASÍ LO CALCULAMOS (metodología del escenario económico)
+     ===================================================== -->
+<section class="slide s-mt" data-source="Datos DISA: reto DISA 2035 · CNMC: Boletín de distribución de carburantes, agosto de 2026, fig. 39 (DISA Península, gasolina 95) · Hipótesis: equipo DISA GO · cálculo reproducible en modelo_economico.py"
+    data-speaker="Ponente" data-time="40">
+    <div class="eyebrow reveal">Viabilidad · de dónde sale cada número</div>
+    <div class="orgs reveal"><span class="org disa">Dato DISA</span><span class="org pub">Fuente pública</span><span class="org hip">Hipótesis nuestra</span></div>
+    <h2 class="title reveal" style="--d:.1s">Así lo calculamos. <em>Tres cuentas, a la vista.</em></h2>
+    <div class="cols">
+        <div class="col reveal" style="--d:.2s">
+            <h5><span>1</span>Coste por joven activo</h5>
+            <p class="sub">Una semana normal, por cada 100 jóvenes activos. Coste para DISA, no precio de venta</p>
+            <div class="mr"><span>Recompensa semanal (batería llena)<small><span class="org hip">Hip.</span> 25 de cada 100 · 0,90 € (café 0,40 € o 6 cts/l × 17 L = 1,02 €)</small></span><b>22,50 €</b></div>
+            <div class="mr"><span>Crew · meta 1, todos pasan<small><span class="org hip">Hip.</span> 40 de cada 100 · 0,40 € (café o lavado exprés)</small></span><b>16,00 €</b></div>
+            <div class="mr"><span>Crew a tope · plan con partner<small><span class="org hip">Hip.</span> 5 de cada 100 · 2,00 € (el partner pone el resto)</small></span><b>10,00 €</b></div>
+            <div class="mr"><span>Hitos de racha (4·12·26·52)<small><span class="org hip">Hip.</span> 100 × 0,10 €, repartido entre semanas</small></span><b>10,00 €</b></div>
+            <div class="mr tot"><span>Total por 100 jóvenes</span><b>58,50 €</b></div>
+            <div class="out"><span class="led">2,50&nbsp;€</span><span>58,50 € ÷ 100 = <b>0,58 € por semana</b> × 4,33 semanas = <b>al mes</b></span></div>
+        </div>
+        <div class="col reveal" style="--d:.3s">
+            <h5><span>2</span>Margen por visita</h5>
+            <p class="sub">Lo que deja una visita con repostaje</p>
+            <div class="mr"><span>Repostaje típico<small><span class="org hip">Hip.</span> 25 € ≈ 17 L (el de Lucía en el MVP)</small></span><b>17 L</b></div>
+            <div class="mr"><span>Margen por litro<small><span class="org pub">CNMC</span> margen bruto de DISA Península: 32,3 cts/l (ene–ago 2026). Usamos un tercio</small></span><b>× 0,10 €</b></div>
+            <div class="mr"><span>Combustible</span><b>1,70 €</b></div>
+            <div class="mr"><span>Tienda<small><span class="org hip">Hip.</span> 35 % de las visitas × 1 € de margen</small></span><b>+ 0,35 €</b></div>
+            <div class="out"><span class="led">2,05&nbsp;€</span><span><b>por visita.</b> No contamos café ni lavado sueltos: nos quedamos cortos a propósito</span></div>
+        </div>
+        <div class="col reveal" style="--d:.4s">
+            <h5><span>3</span>Punto de equilibrio</h5>
+            <p class="sub">Cuántas visitas extra al mes pagan las recompensas</p>
+            <div class="mr"><span>Coste al mes por joven</span><b>2,50 €</b></div>
+            <div class="mr"><span>÷ margen por visita</span><b>2,05 €</b></div>
+            <div class="out" style="margin-top:10px"><span class="led">1,2</span><span><b>visitas extra al mes</b>, medidas frente a estaciones de control</span></div>
+            <div class="sc"><div>Prudente<b>2,6</b></div><div class="on">Base<b>1,2</b></div><div>Optimista<b>0,7</b></div></div>
+            <div class="mr" style="border-bottom:0;margin-top:auto"><span>Piloto<small><span class="org disa">DISA</span> 20 est. × 65 Gen Z · <span class="org hip">Hip.</span> 40 % se activa = 520 × 0,58 € × 12 sem. + cafés de bienvenida</small></span><b>≈ 3.900 €</b></div>
+        </div>
+    </div>
+    <p class="nota reveal" style="--d:.55s"><b>Lo amarillo es un supuesto nuestro:</b> cambiadlo por vuestros datos y la cuenta se rehace. <b>Prudente y optimista</b> cambian cuántos llenan la batería (35 / 20 %), el coste de las recompensas, el margen por litro (8 / 12 cts) y cuántos entran en la tienda (25 / 45 %). <b>No incluye</b> el desarrollo, los amigos que trae cada Crew ni lo que pongan los partners.</p>
+</section>
+
+<!-- =====================================================
+     13d · RIESGOS Y CÓMO LOS CONTROLAMOS
+     Respuestas largas en RIESGOS_Y_RESPUESTAS.md
+     ===================================================== -->
+<section class="slide s-rk" data-source="Menores: LOPDGDD, art. 7 (consentimiento propio desde los 14 años) · Matrícula: la AEPD la considera dato personal · Reglas de juego: ya funcionan así en el MVP (disa-go-mvp.vercel.app)"
+    data-speaker="Ponente" data-time="50">
+    <div class="eyebrow reveal">Riesgos</div>
+    <div class="legend reveal"><span class="tg mvp">Ya en el MVP</span><span class="tg pil">En el piloto</span><span class="tg f2">Fase 2</span></div>
+    <h2 class="title reveal" style="--d:.1s">Lo que puede salir mal. <em>Y cómo lo controlamos.</em></h2>
+    <div class="grid">
+        <div class="rc reveal" style="--d:.2s"><div class="top"><span class="led">1</span><h5>Que alguien haga trampas</h5></div><p class="q">«Compro lo más barato para mantener la racha» · cuentas falsas</p><ul><li>Cada servicio suma <b>una vez por semana</b> y la batería tiene <b>tope del 100 %</b></li><li><b>Importe mínimo</b> para que un servicio cuente</li><li>Alta verificada y <b>una Crew por persona</b></li></ul><div class="tags"><span class="tg mvp">Ya en el MVP</span><span class="tg pil">En el piloto</span></div></div>
+        <div class="rc reveal" style="--d:.27s"><div class="top"><span class="led">2</span><h5>Que cueste y no vengan más</h5></div><p class="q">«Regaláis cafés a los que ya venían»</p><ul><li><b>Presupuesto semanal con tope</b>, recompensas a coste (café, lavado)</li><li>Medido frente a <b>estaciones de control</b></li><li><b>Regla de parada:</b> si a las 12 semanas no llega a 1,2 visitas extra, se ajusta o se para</li></ul><div class="tags"><span class="tg pil">En el piloto</span></div></div>
+        <div class="rc reveal" style="--d:.34s"><div class="top"><span class="led">3</span><h5>Menores y datos personales</h5></div><p class="q">Nayra tiene 17 años · la matrícula es dato personal</p><ul><li>En España se consiente <b>desde los 14 años</b> (LOPDGDD); a menores, solo recompensas aptas</li><li><b>Matrícula voluntaria</b>, borrable y con evaluación de impacto antes del piloto</li><li>La Crew <b>nunca ve</b> euros, litros ni ubicación</li></ul><div class="tags"><span class="tg mvp">Ya en el MVP</span><span class="tg pil">En el piloto</span></div></div>
+        <div class="rc reveal" style="--d:.41s"><div class="top"><span class="led">4</span><h5>Presión o enganche poco sano</h5></div><p class="q">Rachas y «no dejar tirados a los amigos»</p><ul><li><b>Comodín mensual automático</b>: una semana sin venir no rompe la racha</li><li><b>Sin rankings ni perdedores</b>: metas en grupo, no competición</li><li><b>Avisos limitados</b> y todo se puede apagar</li></ul><div class="tags"><span class="tg mvp">Ya en el MVP</span><span class="tg pil">En el piloto</span></div></div>
+        <div class="rc reveal" style="--d:.48s"><div class="top"><span class="led">5</span><h5>Más trabajo en la estación</h5></div><p class="q">«¿Y el personal qué tiene que hacer?»</p><ul><li>El pago ya existe: <b>Pago móvil</b> de Mi Energía DISA</li><li>Las recompensas se canjean con <b>un QR</b>, como los cupones que ya tenéis</li><li>Fase 1 <b>sin obras ni TPV nuevo</b></li></ul><div class="tags"><span class="tg mvp">Ya en el MVP</span></div></div>
+        <div class="rc reveal" style="--d:.55s"><div class="top"><span class="led">6</span><h5>La marca en la península</h5></div><p class="q">Fuera de Canarias, las estaciones son Shell</p><ul><li>La mecánica (batería, racha, Crew) <b>no depende de la marca</b></li><li>DISA GO en Canarias; en la península, <b>con la marca que acordéis con Shell</b></li></ul><div class="tags"><span class="tg f2">Fase 2</span></div></div>
+    </div>
+</section>
+
+<!-- =====================================================
+     13e · EL PANEL DEL PILOTO
+     Captura por defecto; «Ver en directo» carga el panel real (necesita internet).
+     Dentro del panel: ← → cambian de semana; AvPág / espacio pasan de diapositiva.
+     ===================================================== -->
+<section class="slide s-pn" data-source="Panel del piloto: disa-go-mvp.vercel.app/panel · datos sintéticos de demostración, con los supuestos de las diapositivas 14 y 15 · mapa: © OpenFreeMap, © OpenStreetMap"
+    data-speaker="Ponente" data-time="45">
+    <div class="eyebrow reveal">Cómo lo mediremos</div>
+    <h2 class="title reveal" style="--d:.1s">Así veríais el piloto. <em>Cada semana.</em></h2>
+    <div class="frame reveal" style="--d:.2s" id="pnFrame">
+        <img src="assets/capturas/panel-piloto.jpg" alt="Panel del piloto de DISA GO: visitas extra frente a control, coste, enganche y mapa de Gran Canaria">
+        <span class="badge">En directo</span>
+    </div>
+    <div class="side">
+        <div class="it reveal" style="--d:.3s"><span class="n">1</span><div><b>¿Vuelven más?</b><span>Visitas extra frente a estaciones de control</span></div></div>
+        <div class="it reveal" style="--d:.36s"><span class="n">2</span><div><b>¿Cuánto cuesta?</b><span>Gasto frente a presupuesto, € que vuelven por € invertido</span></div></div>
+        <div class="it reveal" style="--d:.42s"><span class="n">3</span><div><b>¿Engancha?</b><span>Activos, Crews, racha y visitas con más de un servicio</span></div></div>
+        <div class="it reveal" style="--d:.48s"><span class="n">4</span><div><b>¿Por dónde se mueven?</b><span>Corredores reales de Gran Canaria, siempre agregado</span></div></div>
+        <div class="btns reveal" style="--d:.55s">
+            <button class="btn go" id="pnLive" type="button">▶ Ver en directo</button>
+            <a class="btn out" href="https://disa-go-mvp.vercel.app/panel" target="_blank" rel="noopener">Abrir a pantalla completa ↗</a>
+            <p class="msg" id="pnMsg">Datos sintéticos de demostración</p>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================================
+     13 · LA RUTA Y LOS DATOS
+     ===================================================== -->
+<section class="slide s-dt" data-source="Ruta: Gaus y Link, DIW Berlin, 2026 (GPS, 922 repostajes, Alemania) · 69 %: Vontier Loyalty Survey, ene. 2026, p. 7 · AEPD: la matrícula es dato personal"
+    data-speaker="Ponente" data-time="40">
+    <div class="eyebrow reveal">Nuestra mirada de datos</div>
+    <h2 class="title reveal" style="--d:.1s;width:1320px">La ruta decide dónde se reposta. <em>DISA GO enseña por dónde se mueve la Gen Z.</em></h2>
+    <div class="route dd reveal" style="--d:.2s"><span class="led sm">69&nbsp;%</span><div class="t"><b>Se reposta en la que pilla de camino, aunque sea más cara</b>El 69 % considera clave la ubicación (Vontier). Con GPS real, los conductores evitan desviarse aunque paguen más (DIW Berlin, 2026). <i>Quien conoce las rutas sabe dónde tiene que estar.</i></div></div>
+    <div class="flow">
+        <div class="col reveal" style="--d:.3s"><h5>Fuentes</h5><ul><li>Visitas: vehículo, estación y hora</li><li>Matrícula (solo adheridos)</li><li>Pago en surtidor y TPV</li><li>Batería, racha y Crew</li></ul></div>
+        <div class="arrow reveal" style="--d:.35s">→</div>
+        <div class="col mid reveal" style="--d:.4s"><h5>Perfil único</h5><ul><li>Cliente + vehículo</li><li>Historial semanal de visitas</li><li>Corredores habituales</li><li>Seudonimizado y agregado</li></ul></div>
+        <div class="arrow reveal" style="--d:.45s">→</div>
+        <div class="col out reveal" style="--d:.5s"><h5>Decisiones</h5><ul><li>Dónde abrir o reforzar estaciones y cargadores</li><li>«La DISA de tu ruta» como misión</li><li>La oferta en el sitio y el momento justos</li><li>KPI: estaciones distintas por usuario en 90 días</li></ul></div>
+    </div>
+    <div class="trust reveal" style="--d:.6s">
+        <span class="led sm">AEPD</span>
+        <p class="t"><b>Sin seguimiento GPS:</b> las rutas salen de la secuencia de visitas a la red, agregada y seudonimizada. La matrícula es dato personal: voluntaria, solo para adheridos, borrable y con evaluación de impacto antes del piloto.</p>
+    </div>
+    <figure class="phone reveal" style="--d:.4s"><img src="assets/capturas/21-privacidad.jpg" alt="Pantalla de privacidad y datos"></figure>
+    <p class="cap reveal" style="--d:.6s"><b>Privacidad desde el diseño</b>Cada permiso, un interruptor</p>
+</section>
+
+<!-- =====================================================
+     14 · CIERRE
+     ===================================================== -->
+<section class="slide s-end" data-nofoot
+    data-speaker="Ponente" data-time="20">
+    <div class="loop reveal">
+        <span>Llegar</span><i>→</i><span>Ser reconocida</span><i>→</i><span>Repostar</span><i>→</i><span>Irse sin cola</span><i>→</i><span>Llenar batería</span><i>→</i><span>Cumplir con su Crew</span><i>→</i><span>Desbloquear recompensa</span><i>→</i><span class="y">Volver</span>
+    </div>
+    <p class="claim reveal" style="--d:.2s">No queremos gamificar <s>echar más gasolina</s>. Queremos gamificar <em>elegir DISA</em>.</p>
+    <div class="thanks reveal" style="--d:.4s">Gracias<small>Daniel Perdomo Medina · Amado Artiles Rodríguez · Pablo Martínez Suárez · Carlos Falcón Brito · Daniel Rodríguez Alonso</small></div>
+    <div class="totem reveal" style="--d:.3s">
+        <div class="head"><img src="assets/brand/disa-wordmark-white.png" alt="DISA"></div>
+        <img class="q" src="assets/qr-mvp.png" alt="QR del MVP">
+        <p>disa-go-mvp.vercel.app</p>
+    </div>
+</section>
+
+</main>
+</div>
+
+<script>
+/* ===========================================
+   DATOS DE LOS GRÁFICOS
+   =========================================== */
+// Valores de diseño de la batería (MVP)
+const BATTERY = [["Primera visita", 33], ["Repostaje", 33], ["Recarga", 33], ["Lavado", 27], ["Café", 20], ["Misión", 17], ["Tienda", 13], ["Combo cesta", 10, true]];
+// Curva emocional ilustrativa (0–100) de las 7 etapas
+const JOURNEY_GO = [60, 62, 72, 76, 82, 92, 88];
+const JOURNEY_TODAY = [52, 48, 46, 20, 34, 34, 32];
+
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs = {}, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+};
+
+/* ===========================================
+   GRÁFICO · barras de la batería (una serie, amarillo)
+   =========================================== */
+function drawBattery() {
+    const box = document.getElementById("batteryBars");
+    BATTERY.forEach(([name, v, combo], i) => {
+        const r = document.createElement("div");
+        r.className = "br";
+        r.innerHTML = `<span>${name}</span><div class="track"><div class="bar fill-x ${combo ? "hatch" : ""}" style="width:${v / 33 * 100}%;--d:${.3 + i * .06}s"></div></div><b>${combo ? "+" : ""}${v} %</b>`;
+        box.appendChild(r);
+    });
+}
+
+/* ===========================================
+   GRÁFICO · curva emocional del UX Journey
+   =========================================== */
+function drawJourney() {
+    const W = 1680, H = 300, n = 7, colW = (W - 36) / n;
+    const x = i => i * (colW + 6) + colW / 2;
+    const y = v => H - 20 - v / 100 * (H - 50);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Curva emocional del recorrido: hoy frente a DISA GO (ilustrativa)" });
+    for (let i = 0; i < n; i++) el("line", { x1: x(i), x2: x(i), y1: 0, y2: H, stroke: "rgba(255,255,255,.1)", "stroke-width": 2, "stroke-dasharray": "4 8" }, svg);
+    el("polyline", { points: JOURNEY_TODAY.map((v, i) => `${x(i)},${y(v)}`).join(" "), fill: "none", stroke: "#8fa3ba", "stroke-width": 5, "stroke-dasharray": "14 10", "stroke-linecap": "round" }, svg);
+    JOURNEY_TODAY.forEach((v, i) => el("circle", { cx: x(i), cy: y(v), r: 9, fill: "#8fa3ba", stroke: "#0A2543", "stroke-width": 3 }, svg));
+    el("polyline", { points: JOURNEY_GO.map((v, i) => `${x(i)},${y(v)}`).join(" "), fill: "none", stroke: "#FDC528", "stroke-width": 7, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    JOURNEY_GO.forEach((v, i) => el("circle", { cx: x(i), cy: y(v), r: i === 5 ? 18 : 12, fill: "#FDC528", stroke: "#0A2543", "stroke-width": 4 }, svg));
+    // Anotaciones: valle de hoy y pico con DISA GO
+    el("text", { x: x(3) + 22, y: y(JOURNEY_TODAY[3]) + 8, fill: "#c9d5e3", "font-size": 22, "font-weight": 600 }, svg).textContent = "Caja y cola";
+    el("text", { x: x(5), y: y(JOURNEY_GO[5]) - 30, "text-anchor": "middle", fill: "#FDC528", "font-size": 24, "font-weight": 700 }, svg).textContent = "Crew a tope";
+    document.getElementById("chartJourney").appendChild(svg);
+}
+
+/* ===========================================
+   CONTROLADOR DE LA PRESENTACIÓN
+   Teclado, táctil, rueda, hash (#3), pies generados y ventana de notas (P)
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = [...document.querySelectorAll(".slide")];
+        this.stage = document.getElementById("deckStage");
+        this.current = 0;
+        this.presenter = null;
+        this.startTime = null;
+        this.buildFooters();
+        this.setupStageScale();
+        this.setupNav();
+        const fromHash = parseInt(location.hash.slice(1), 10);
+        this.show(Number.isFinite(fromHash) ? fromHash - 1 : 0);
+    }
+
+    buildFooters() {
+        const n = this.slides.length;
+        this.slides.forEach((s, i) => {
+            if (s.hasAttribute("data-nofoot")) return;
+            const f = document.createElement("div");
+            f.className = "foot";
+            const cells = Array.from({ length: n }, (_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("");
+            f.innerHTML = `<div class="prog"><span class="cells">${cells}</span><span class="num">${String(i + 1).padStart(2, "0")}/${n}</span></div>
+                <div class="src">${s.dataset.source || ""}</div>
+                <div class="qr"><span>Probad el MVP<br><b style="color:#fff">disa-go-mvp.vercel.app</b></span><img src="assets/qr-mvp.png" alt="QR"></div>`;
+            s.appendChild(f);
+        });
+    }
+
+    setupStageScale() {
+        const scale = () => {
+            const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+            this.stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`;
+        };
+        scale();
+        addEventListener("resize", scale);
+    }
+
+    setupNav() {
+        const key = e => {
+            if (e.target.isContentEditable) return;
+            if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); this.next(); }
+            else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); this.prev(); }
+            else if (e.key === "Home") this.show(0);
+            else if (e.key === "End") this.show(this.slides.length - 1);
+            else if (e.key === "p" || e.key === "P") this.openPresenter();
+            else if (e.key === "f" || e.key === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+        };
+        this.keyHandler = key;
+        document.addEventListener("keydown", key);
+        let x0 = null;
+        addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+        addEventListener("touchend", e => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0;
+            if (Math.abs(dx) > 50) dx < 0 ? this.next() : this.prev();
+            x0 = null;
+        });
+        let lock = false;
+        addEventListener("wheel", e => {
+            if (lock || Math.abs(e.deltaY) < 30) return;
+            lock = true; setTimeout(() => lock = false, 700);
+            e.deltaY > 0 ? this.next() : this.prev();
+        }, { passive: true });
+    }
+
+    next() { this.show(this.current + 1); }
+    prev() { this.show(this.current - 1); }
+
+    show(i) {
+        this.current = Math.max(0, Math.min(i, this.slides.length - 1));
+        if (this.current > 0 && !this.startTime) this.startTime = Date.now();
+        this.slides.forEach((s, k) => {
+            s.classList.toggle("active", k === this.current);
+            s.classList.toggle("visible", k === this.current);
+        });
+        // El vídeo arranca solo al entrar en su diapositiva y se pausa al salir
+        const v = document.getElementById("deckVideo"), box = document.getElementById("videoBox");
+        if (v && this.slides[this.current].contains(v)) {
+            if (v.ended) v.currentTime = 0;
+            v.play().then(() => box.classList.remove("blocked")).catch(() => box.classList.add("blocked"));
+        } else if (v) v.pause();
+        history.replaceState(null, "", "#" + (this.current + 1));
+        this.updatePresenter();
+    }
+
+    /* Ventana de notas del orador: about:blank hereda el origen,
+       así que funciona también abriendo el archivo con file:// */
+    openPresenter() {
+        if (this.presenter && !this.presenter.closed) { this.presenter.focus(); return; }
+        const w = window.open("", "disago-notas", "width=1100,height=860");
+        if (!w) return;
+        this.presenter = w;
+        w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Notas · DISA GO</title>
+            <style>body{margin:0;background:#0A2543;color:#fff;font-family:Barlow,system-ui,sans-serif;padding:28px 36px}
+            .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid rgba(255,255,255,.15);padding-bottom:12px}
+            .n{font:800 italic 44px 'Barlow Condensed',sans-serif;color:#FDC528}.who{font-size:26px;font-weight:700}
+            .clock{font:800 italic 40px 'Barlow Condensed',sans-serif}.t{color:#8fa3ba;font-size:20px}
+            .cues{margin:20px 0 0;padding-left:30px;font-size:32px;line-height:1.35;font-weight:600}.cues li{margin-bottom:8px}.cues li::marker{color:#FDC528}
+            .notes{font-size:21px;line-height:1.45;margin-top:18px;color:#c9d5e3;border-top:2px solid rgba(255,255,255,.15);padding-top:14px}.next{margin-top:20px;color:#8fa3ba;font-size:20px}
+            .btns{margin-top:22px;display:flex;gap:12px}button{font-size:20px;padding:10px 22px;border-radius:10px;border:0;background:#FDC528;color:#0A2543;font-weight:700;cursor:pointer}</style>
+            </head><body><div class="top"><span class="n" id="n"></span><span class="who" id="who"></span><span><span class="clock" id="clock">0:00</span> <span class="t" id="tgt"></span></span></div>
+            <ul class="cues" id="cues"></ul><div class="notes" id="notes"></div><div class="next" id="next"></div>
+            <div class="btns"><button id="bp">← Anterior</button><button id="bn">Siguiente →</button></div></body></html>`);
+        w.document.close();
+        w.document.getElementById("bp").onclick = () => this.prev();
+        w.document.getElementById("bn").onclick = () => this.next();
+        w.document.addEventListener("keydown", e => this.keyHandler(e));
+        clearInterval(this.clockTimer);
+        this.clockTimer = setInterval(() => {
+            if (!this.presenter || this.presenter.closed) return clearInterval(this.clockTimer);
+            const s = this.startTime ? Math.floor((Date.now() - this.startTime) / 1000) : 0;
+            const c = this.presenter.document.getElementById("clock");
+            c.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+            c.style.color = s > 600 ? "#ff8f73" : "#fff";
+        }, 500);
+        this.updatePresenter();
+    }
+
+    updatePresenter() {
+        const w = this.presenter;
+        if (!w || w.closed) return;
+        const s = this.slides[this.current], nx = this.slides[this.current + 1];
+        const total = this.slides.slice(0, this.current + 1).reduce((a, b) => a + (+b.dataset.time || 0), 0);
+        const d = w.document;
+        d.getElementById("n").textContent = `${this.current + 1}/${this.slides.length}`;
+        d.getElementById("who").textContent = s.dataset.speaker || "";
+        d.getElementById("tgt").textContent = `· ${s.dataset.time || "?"} s · objetivo acumulado ${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+        const ul = d.getElementById("cues");
+        ul.textContent = "";
+        (s.dataset.cues || "").split("|").filter(Boolean).forEach(c => { const li = d.createElement("li"); li.textContent = c; ul.appendChild(li); });
+        d.getElementById("notes").textContent = s.dataset.notes || "";
+        const nt = nx && (nx.querySelector(".title, h1") || nx.querySelector(".ph b"));
+        d.getElementById("next").textContent = nx ? `Siguiente: ${nt ? nt.textContent : ""} (${nx.dataset.speaker || ""})` : "Fin";
+    }
+}
+
+/* ===========================================
+   EDICIÓN EN LÍNEA · E para activar, Ctrl+S para descargar el HTML editado
+   =========================================== */
+const editor = {
+    isActive: false,
+    sel: ".title, .lead, .claim, .cap, .chip, .dd .t, .totem .lab, .qf div, .doors .row5 div, .rules div, .goal p, .goal h5, .priv div, .quote, .hitos .row4 div, .stages div, .fr .ask, .fr .ans, .ph p, .ph h5, .kpi .k4 div, .col li, .trust .t, .loop span, .thanks, .say, .kpi p, .erow .lab, .erow .dec, .ph .tag",
+    toggleEditMode() {
+        this.isActive = !this.isActive;
+        document.body.classList.toggle("editing", this.isActive);
+        document.getElementById("editToggle").classList.toggle("active", this.isActive);
+        document.querySelectorAll(this.sel).forEach(n => n.contentEditable = this.isActive ? "true" : "false");
+    },
+    save() {
+        const clone = document.documentElement.cloneNode(true);
+        clone.querySelectorAll("[contenteditable]").forEach(n => n.removeAttribute("contenteditable"));
+        clone.querySelectorAll(".foot, #chartJourney svg, #batteryBars .br").forEach(n => n.remove());
+        clone.querySelector("body").classList.remove("editing");
+        const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: "text/html" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "index-editado.html";
+        a.click();
+    }
+};
+document.getElementById("editToggle").addEventListener("click", () => editor.toggleEditMode());
+(() => {
+    const hz = document.querySelector(".edit-hotzone"), bt = document.getElementById("editToggle");
+    let t = null;
+    const hide = () => { t = setTimeout(() => { if (!editor.isActive) bt.classList.remove("show"); }, 400); };
+    hz.addEventListener("mouseenter", () => { clearTimeout(t); bt.classList.add("show"); });
+    hz.addEventListener("mouseleave", hide);
+    bt.addEventListener("mouseenter", () => clearTimeout(t));
+    bt.addEventListener("mouseleave", hide);
+    hz.addEventListener("click", () => editor.toggleEditMode());
+})();
+document.addEventListener("keydown", e => {
+    if ((e.key === "e" || e.key === "E") && !e.target.isContentEditable) editor.toggleEditMode();
+    if ((e.ctrlKey || e.metaKey) && e.key === "s" && editor.isActive) { e.preventDefault(); editor.save(); }
+});
+
+/* ===========================================
+   PANEL DEL PILOTO · captura → panel en directo dentro de la diapositiva
+   =========================================== */
+(() => {
+    // ?panel=http://localhost:3000 para ensayar con el MVP en local
+    const PANEL = (new URLSearchParams(location.search).get("panel") || "https://disa-go-mvp.vercel.app").replace(/\/$/, "");
+    const frame = document.getElementById("pnFrame"), btn = document.getElementById("pnLive"), msg = document.getElementById("pnMsg");
+    if (!frame) return;
+    frame.parentElement.querySelector(".btn.out").href = PANEL + "/panel";
+    let ifr = null, reloj = null;
+    const quitar = (texto) => {
+        frame.classList.remove("live"); ifr?.remove(); ifr = null; clearTimeout(reloj);
+        btn.textContent = "▶ Ver en directo"; msg.textContent = texto;
+    };
+    btn.addEventListener("click", () => {
+        if (ifr) return quitar("Datos sintéticos de demostración");
+        ifr = document.createElement("iframe");
+        ifr.src = PANEL + "/panel";
+        ifr.title = "Panel del piloto de DISA GO, en directo";
+        ifr.allow = "fullscreen";
+        frame.appendChild(ifr);
+        btn.textContent = "Cargando…"; msg.textContent = "Conectando con disa-go-mvp.vercel.app";
+        // Sin respuesta del panel en 10 s (sin internet): se queda la captura
+        reloj = setTimeout(() => quitar("Sin conexión: se muestra la captura"), 10000);
+    });
+    addEventListener("message", (e) => {
+        if (e.origin !== PANEL || !e.data || !e.data.disaGo) return;
+        if (e.data.tipo === "panel-listo") {
+            clearTimeout(reloj); frame.classList.add("live");
+            btn.textContent = "■ Volver a la captura";
+            msg.textContent = "← → cambian de semana · AvPág pasa de diapositiva";
+            setTimeout(() => ifr?.focus(), 300);
+        } else if (e.data.tipo === "nav") {
+            ifr?.blur(); window.focus();
+            e.data.dir > 0 ? window.deck.next() : window.deck.prev();
+        } else if (e.data.tipo === "salir") { ifr?.blur(); window.focus(); }
+    });
+})();
+
+/* ===========================================
+   VÍDEO · clic para pausar o seguir; sin MP4, queda el póster
+   =========================================== */
+(() => {
+    const v = document.getElementById("deckVideo"), box = document.getElementById("videoBox");
+    v.addEventListener("click", () => v.paused ? v.play() : v.pause());
+    box.querySelector(".ph").addEventListener("click", () => v.play().then(() => box.classList.remove("blocked")).catch(() => {}));
+    v.addEventListener("error", () => box.classList.add("no-video"));
+})();
+
+/* ===========================================
+   ARRANQUE
+   =========================================== */
+drawBattery();
+drawJourney();
+window.deck = new SlidePresentation();
+</script>
+</body>
+</html>
