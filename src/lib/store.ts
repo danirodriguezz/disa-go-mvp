@@ -99,6 +99,8 @@ interface Acciones {
   pagar: () => void;
   comprarEnTienda: () => void;
   simularServicio: (s: Servicio, titulo?: string) => void;
+  /** Repostaje (o recarga) y tienda en la misma visita: activa el combo +10 %. */
+  simularCombo: () => void;
   elegirRecompensa: (opcionId: string) => void;
   canjear: (id: string) => void;
   activarRookie: () => void;
@@ -474,6 +476,11 @@ export const useGo = create<Estado>()(
           const tienda = { importe: 3.2, puntos: 3 };
           set({ ultimoPago: { ...s.ultimoPago, tienda }, puntos: s.puntos + tienda.puntos });
           visitar(["tienda"], "Compra en tienda", s.ultimoPago.servicios);
+        },
+
+        simularCombo: () => {
+          const fuel: Servicio = get().vehiculo?.energia === "Eléctrico" ? "recarga" : "repostaje";
+          visitar([fuel, "tienda"], "Combo surtidor + tienda");
         },
 
         simularServicio: (serv, titulo) => {

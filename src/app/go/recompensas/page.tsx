@@ -10,7 +10,7 @@ import { FilaRecompensa } from "@/components/go";
 import { NumeroBateria } from "@/components/Bateria";
 import { useGo } from "@/lib/store";
 import { OPCIONES_SEMANALES, type OpcionRecompensa, type Recompensa } from "@/lib/data";
-import { bateria, eur } from "@/lib/rules";
+import { bateria, eur, pistaBateria } from "@/lib/rules";
 
 const ICONOS: Record<OpcionRecompensa["icono"], typeof Coffee> = {
   cafe: Coffee,
@@ -185,7 +185,8 @@ function Recompensas() {
               <p className="text-[14px] text-white/85">Tu batería está al</p>
               <NumeroBateria valor={valor} className="text-[56px] text-go-yellow" />
               <p className="mt-1 text-[15px] text-white/85">
-                Te falta un {Math.round(100 - valor)} % para desbloquear tu recompensa de la semana.
+                {pistaBateria(s.semana, s.vehiculo?.energia === "Eléctrico") ??
+                  `Te falta un ${Math.round(100 - valor)} % para desbloquear tu recompensa de la semana.`}
               </p>
             </>
           )}

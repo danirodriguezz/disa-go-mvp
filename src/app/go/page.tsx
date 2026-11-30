@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Check, ChevronRight, Gift, Lock, Target, Users, Zap } from "lucide-react";
+import { Check, ChevronRight, Gift, Lightbulb, Lock, Target, Users, Zap } from "lucide-react";
 import Bateria, { NumeroBateria } from "@/components/Bateria";
 import { AvataresCrew } from "@/components/go";
 import { BotonLink, MarcaGo, TituloSeccion } from "@/components/ui";
 import { useGo } from "@/lib/store";
 import { MISIONES } from "@/lib/data";
-import { BONUS_CESTA, ORDEN_SERVICIOS, SERVICIOS, bateria, pct } from "@/lib/rules";
+import { BONUS_CESTA, ORDEN_SERVICIOS, SERVICIOS, bateria, pct, pistaBateria } from "@/lib/rules";
 
 export default function DisaGo() {
   const s = useGo();
@@ -15,6 +15,8 @@ export default function DisaGo() {
   const llena = valor >= 100;
   const vinieron = s.crew.filter((m) => m.vino).length;
   const pendientes = s.recompensas.filter((r) => !r.canjeada).length;
+  const electrico = s.vehiculo?.energia === "Eléctrico";
+  const pista = pistaBateria(s.semana, electrico);
   const servicios = ORDEN_SERVICIOS.filter((k) => k !== "primeraVisita" || s.semana.servicios.includes(k));
 
   return (
@@ -37,6 +39,12 @@ export default function DisaGo() {
         <div className="mt-3">
           <Bateria semana={s.semana} />
         </div>
+        {pista && (
+          <p className="mt-3 flex items-start gap-2 rounded-2xl bg-white/12 px-3.5 py-2.5 text-[13.5px] leading-snug text-white">
+            <Lightbulb className="mt-0.5 size-4 shrink-0 text-go-yellow" />
+            <span>{pista}</span>
+          </p>
+        )}
         {llena && !s.semanalElegida && (
           <BotonLink href="/go/recompensas" className="mt-5">
             <Gift className="size-5" /> Elegir mi recompensa
@@ -72,11 +80,22 @@ export default function DisaGo() {
           })}
           <li className="flex items-center gap-3 py-2.5">
             <span className="size-3.5 rounded-[4px] bg-[repeating-linear-gradient(135deg,#fff_0_3px,#fdc528_3px_6px)]" />
-            <span className="flex-1 text-[14.5px] text-white/85">Combo surtidor + tienda</span>
-            {s.semana.bonusCesta && (
+            <span className="flex-1 text-[14.5px] text-white/85">
+              Combo {electrico ? "cargador" : "surtidor"} + tienda
+              <span className="block text-[12px] text-white/60">En la misma visita</span>
+            </span>
+            {s.semana.bonusCesta ? (
               <span className="flex items-center gap-1 text-[13px] text-go-yellow">
                 <Check className="size-4" strokeWidth={3} /> Sumado
               </span>
+            ) : (
+              <button
+                onClick={() => s.simularCombo()}
+                className="rounded-full border border-white/20 px-2.5 py-0.5 text-[12px] text-white/85 hover:bg-white/10"
+                aria-label={`Simular ${electrico ? "recarga" : "repostaje"} y compra en tienda en la misma visita`}
+              >
+                Probar
+              </button>
             )}
             <span className="w-12 text-right font-display text-[18px] font-bold italic">+{BONUS_CESTA}%</span>
           </li>

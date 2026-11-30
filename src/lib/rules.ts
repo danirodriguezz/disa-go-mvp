@@ -131,6 +131,26 @@ export function registrarVisita(s: Semana, servicios: Servicio[], visitaPrevia: 
   };
 }
 
+/**
+ * Qué le falta a una batería casi llena (≥ 80 %), en el orden en que conviene hacerlo:
+ * primero el combo (comprar en la tienda en la misma visita que el repostaje), que es
+ * lo que pidió DISA, y luego los servicios que aún no han sumado esta semana.
+ */
+export function pistaBateria(s: Semana, electrico: boolean): string | null {
+  const valor = bateria(s);
+  if (valor >= 100 || valor < 80) return null;
+  const opciones: string[] = [];
+  if (!s.bonusCesta)
+    opciones.push(`la próxima vez que ${electrico ? "recargues" : "repostes"}, compra algo en la tienda (combo +${BONUS_CESTA} %)`);
+  const combustible: Servicio = electrico ? "recarga" : "repostaje";
+  for (const k of [combustible, "lavado", "cafe", "mision", "tienda"] as Servicio[]) {
+    if (!s.servicios.includes(k)) opciones.push(`${k === "mision" ? "haz una misión" : SERVICIOS[k].label.toLowerCase()} (+${pct(SERVICIOS[k].valor)} %)`);
+  }
+  if (!opciones.length) return null;
+  const txt = opciones.slice(0, 2).join(", o ");
+  return `Te falta un ${pct(100 - valor)} %: ${txt}.`;
+}
+
 export const HITOS_RACHA = [
   { semanas: 4, titulo: "Lavado completo", detalle: "Tu primer hito" },
   { semanas: 12, titulo: "Plan con un partner", detalle: "Cine o un evento local" },

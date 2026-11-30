@@ -42,10 +42,10 @@ export default function AvisoBateria() {
             <div className="min-w-0 flex-1">
               <p className="font-bold">{evento.titulo}</p>
               <p className="text-[13px] text-white/85">
-                {r.sumados.length > 0
-                  ? r.sumados.map((k) => `${SERVICIOS[k].label} +${pct(SERVICIOS[k].valor)} %`).join(" · ")
-                  : "Ya sumó esta semana. Sigue contando para tu racha y tu Crew."}
-                {r.bonus && ` · Combo cesta +${BONUS_CESTA} %`}
+                {[
+                  ...r.sumados.map((k) => `${SERVICIOS[k].label} +${pct(SERVICIOS[k].valor)} %`),
+                  ...(r.bonus ? [`Combo cesta +${BONUS_CESTA} %`] : []),
+                ].join(" · ") || "Ya sumó esta semana. Sigue contando para tu racha y tu Crew."}
               </p>
             </div>
             <span className="font-display text-[30px] font-extrabold italic tabular-nums text-go-yellow">
