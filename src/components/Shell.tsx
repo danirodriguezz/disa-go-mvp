@@ -31,6 +31,9 @@ export default function Shell({ children }: { children: ReactNode }) {
     scroll.current?.scrollTo(0, 0);
   }, [path]);
 
+  // El panel de DISA es una pantalla de escritorio: sin marco de móvil
+  if (path === "/panel" || path.startsWith("/panel/")) return <>{children}</>;
+
   const conNav = CON_NAV.some((r) => path === r || path.startsWith(r + "/"));
 
   return (
