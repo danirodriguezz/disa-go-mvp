@@ -411,21 +411,6 @@ svg text { font-family: var(--font-body); }
 .s-a3 .cap { top: 320px; width: 286px; }
 
 /* ===========================================
-   DIAPOSITIVA 9 · UX JOURNEY
-   =========================================== */
-.s-jn .panel { position: absolute; left: var(--pad); top: 320px; width: 1680px; height: 620px; }
-.s-jn .bands { display: grid; grid-template-columns: 4fr 2fr 1fr; gap: 6px; }
-.s-jn .bands div { padding: 10px 0; text-align: center; font: 700 20px var(--font-body); letter-spacing: .14em; text-transform: uppercase; border-radius: 8px; }
-.s-jn .stages { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 18px; }
-.s-jn .stages div { font: 500 20px/1.3 var(--font-body); color: var(--soft); padding: 0 8px; }
-.s-jn .stages div b { display: block; font: 800 italic 34px/1 var(--font-display); color: #fff; margin-bottom: 6px; }
-.s-jn svg { display: block; margin-top: 8px; overflow: visible; }
-.s-jn .legend { display: flex; gap: 36px; align-items: center; font: 600 22px var(--font-body); color: var(--soft); margin-top: 6px; }
-.s-jn .legend i { display: inline-block; width: 40px; height: 0; border-top: 6px solid var(--y); vertical-align: middle; margin-right: 10px; border-radius: 3px; }
-.s-jn .legend i.today { border-top: 5px dashed #8fa3ba; }
-.s-jn .chip { position: absolute; right: var(--pad); top: 66px; }
-
-/* ===========================================
    DIAPOSITIVA 10 · FEEDBACK
    =========================================== */
 .s-fb .rows { position: absolute; left: var(--pad); top: 320px; width: 1260px; display: flex; flex-direction: column; gap: 12px; }
@@ -694,7 +679,6 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(253, 197, 40, .
         <div class="row"><b>Batería</b><span class="led">100%</span></div>
         <div class="row"><b>Racha</b><span class="led">52</span></div>
         <div class="row"><b>Crew</b><span class="led">3/3</span></div>
-        <div class="qrrow"><img src="assets/qr-mvp.png" alt="QR del MVP"><span>Escanead y vivid el año de Lucía<small>disa-go-mvp.vercel.app</small></span></div>
     </div>
 </section>
 
@@ -860,34 +844,6 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(253, 197, 40, .
 </section>
 
 <!-- =====================================================
-     9 · UX JOURNEY (curva SVG generada por JS)
-     ===================================================== -->
-<section class="slide s-jn" data-source="Curva ilustrativa (no medida) · Etapas del recorrido de Lucía en el MVP"
-    data-speaker="Ponente" data-time="20">
-    <div class="eyebrow reveal">El viaje completo</div>
-    <span class="chip reveal">04 · UX Journey</span>
-    <h2 class="title reveal" style="--d:.1s">El momento de la verdad es elegir. <em>Con DISA GO, la curva no cae.</em></h2>
-    <div class="panel reveal" style="--d:.2s">
-        <div class="bands">
-            <div style="background:var(--y);color:var(--navy)">Elegir DISA</div>
-            <div style="background:var(--b2)">Volver</div>
-            <div style="background:var(--ok)">Seguir</div>
-        </div>
-        <div class="stages">
-            <div><b>Descubre</b>Una amiga la invita a su Crew</div>
-            <div><b>Se une</b>Onboarding en 3 pasos</div>
-            <div><b>Elige</b>DISA frente a la low-cost</div>
-            <div><b>Paga</b>Desde la app, sin caja</div>
-            <div><b>Progresa</b>Batería y racha</div>
-            <div><b>Cumple</b>Crew a tope</div>
-            <div><b>Se queda</b>Hitos y año completo</div>
-        </div>
-        <div id="chartJourney"></div>
-        <div class="legend"><span><i></i>Con DISA GO</span><span><i class="today"></i>Hoy</span><span class="note">Curva ilustrativa: hoy el valle está en la caja; con DISA GO el pico llega con la Crew</span></div>
-    </div>
-</section>
-
-<!-- =====================================================
      10 · LO QUE HEMOS CAMBIADO CON VUESTRO FEEDBACK
      ===================================================== -->
 <section class="slide s-fb" data-source="Sesión de validación con DISA · todo lo de esta diapositiva se puede ver en el MVP"
@@ -903,28 +859,6 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(253, 197, 40, .
     </div>
     <figure class="phone reveal" style="--d:.4s"><img src="assets/capturas/14-bateria-llena-crew-a-tope.jpg" alt="Batería al 100 % con el combo de tienda"></figure>
     <p class="cap reveal" style="--d:.6s"><b>Combo de tienda</b>Repostaje + tienda = batería al 100 %</p>
-</section>
-
-<!-- =====================================================
-     12 · PROBADLO · QR DEL MVP
-     ===================================================== -->
-<section class="slide s-vq" data-nofoot
-    data-speaker="Ponente" data-time="25">
-    <div class="eyebrow reveal">El MVP, en vuestro móvil</div>
-    <h2 class="title reveal" style="--d:.1s;width:1100px">Ahora, <em>probadlo vosotros.</em></h2>
-    <p class="cap reveal" style="left:120px;--d:.2s"><b>Lucía</b>Su año completo, en 16 pasos</p>
-    <figure class="phone reveal" style="left:120px;--d:.2s"><img src="assets/capturas/16-elegir-recompensa.jpg" alt="Lucía elige su recompensa"></figure>
-    <p class="cap reveal" style="left:430px;--d:.3s"><b>Álex · eléctrico</b>La recarga cuenta igual</p>
-    <figure class="phone reveal" style="left:430px;--d:.3s"><img src="assets/capturas/20-alex-electrico.jpg" alt="Álex recarga en DISA Chil"></figure>
-    <p class="cap reveal" style="left:740px;--d:.4s"><b>Nayra · Rookie</b>Entra sin carné</p>
-    <figure class="phone reveal" style="left:740px;--d:.4s"><img src="assets/capturas/18-rookie-escanear.jpg" alt="Nayra escanea el QR de su autoescuela"></figure>
-    <p class="note2 reveal" style="--d:.5s"><b>Unos 3 minutos.</b> Todo está simulado, sin backend: cada móvil empieza de cero.</p>
-    <div class="totem reveal" style="--d:.3s">
-        <div class="head">MVP · Escanead aquí</div>
-        <img class="qrbig" src="assets/qr-mvp.png" alt="QR del MVP">
-        <div class="url">disa-go-mvp.vercel.app</div>
-        <p>El año de Lucía en 16 pasos. También podéis ser Álex o Nayra.</p>
-    </div>
 </section>
 
 <!-- =====================================================
@@ -1046,7 +980,7 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(253, 197, 40, .
      Captura por defecto; «Ver en directo» carga el panel real (necesita internet).
      Dentro del panel: ← → cambian de semana; AvPág / espacio pasan de diapositiva.
      ===================================================== -->
-<section class="slide s-pn" data-source="Panel del piloto: disa-go-mvp.vercel.app/panel · datos sintéticos de demostración, con los supuestos de las diapositivas 14 y 15 · mapa: © OpenFreeMap, © OpenStreetMap"
+<section class="slide s-pn" data-source="Panel del piloto: disa-go-mvp.vercel.app/panel · datos sintéticos de demostración, con los supuestos de las diapositivas 12 y 13 · mapa: © OpenFreeMap, © OpenStreetMap"
     data-speaker="Ponente" data-time="45">
     <div class="eyebrow reveal">Cómo lo mediremos</div>
     <h2 class="title reveal" style="--d:.1s">Así veríais el piloto. <em>Cada semana.</em></h2>
@@ -1091,6 +1025,28 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(253, 197, 40, .
 </section>
 
 <!-- =====================================================
+     17 · PROBADLO · QR DEL MVP (penúltima: así el MVP no distrae durante el pitch)
+     ===================================================== -->
+<section class="slide s-vq" data-nofoot
+    data-speaker="Ponente" data-time="25">
+    <div class="eyebrow reveal">El MVP, en vuestro móvil</div>
+    <h2 class="title reveal" style="--d:.1s;width:1100px">Ahora, <em>probadlo vosotros.</em></h2>
+    <p class="cap reveal" style="left:120px;--d:.2s"><b>Lucía</b>Su año completo, en 16 pasos</p>
+    <figure class="phone reveal" style="left:120px;--d:.2s"><img src="assets/capturas/16-elegir-recompensa.jpg" alt="Lucía elige su recompensa"></figure>
+    <p class="cap reveal" style="left:430px;--d:.3s"><b>Álex · eléctrico</b>La recarga cuenta igual</p>
+    <figure class="phone reveal" style="left:430px;--d:.3s"><img src="assets/capturas/20-alex-electrico.jpg" alt="Álex recarga en DISA Chil"></figure>
+    <p class="cap reveal" style="left:740px;--d:.4s"><b>Nayra · Rookie</b>Entra sin carné</p>
+    <figure class="phone reveal" style="left:740px;--d:.4s"><img src="assets/capturas/18-rookie-escanear.jpg" alt="Nayra escanea el QR de su autoescuela"></figure>
+    <p class="note2 reveal" style="--d:.5s"><b>Unos 3 minutos.</b> Todo está simulado, sin backend: cada móvil empieza de cero.</p>
+    <div class="totem reveal" style="--d:.3s">
+        <div class="head">MVP · Escanead aquí</div>
+        <img class="qrbig" src="assets/qr-mvp.png" alt="QR del MVP">
+        <div class="url">disa-go-mvp.vercel.app</div>
+        <p>El año de Lucía en 16 pasos. También podéis ser Álex o Nayra.</p>
+    </div>
+</section>
+
+<!-- =====================================================
      14 · CIERRE
      ===================================================== -->
 <section class="slide s-end" data-nofoot
@@ -1100,12 +1056,8 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(253, 197, 40, .
     </div>
     <p class="claim reveal" style="--d:.2s">No queremos gamificar <s>echar más gasolina</s>. Queremos gamificar <em>elegir DISA</em>.</p>
     <div class="thanks reveal" style="--d:.4s">Gracias<small>Daniel Perdomo Medina · Amado Artiles Rodríguez · Pablo Martínez Suárez · Carlos Falcón Brito · Daniel Rodríguez Alonso</small></div>
-    <div class="totem reveal" style="--d:.3s">
-        <div class="head"><img src="assets/brand/disa-wordmark-white.png" alt="DISA"></div>
-        <img class="q" src="assets/qr-mvp.png" alt="QR del MVP">
-        <p>disa-go-mvp.vercel.app</p>
-    </div>
 </section>
+
 
 </main>
 </div>
@@ -1116,9 +1068,6 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(253, 197, 40, .
    =========================================== */
 // Valores de diseño de la batería (MVP)
 const BATTERY = [["Primera visita", 33], ["Repostaje", 33], ["Recarga", 33], ["Lavado", 27], ["Café", 20], ["Misión", 17], ["Tienda", 13], ["Combo cesta", 10, true]];
-// Curva emocional ilustrativa (0–100) de las 7 etapas
-const JOURNEY_GO = [60, 62, 72, 76, 82, 92, 88];
-const JOURNEY_TODAY = [52, 48, 46, 20, 34, 34, 32];
 
 const NS = "http://www.w3.org/2000/svg";
 const el = (tag, attrs = {}, parent) => {
@@ -1139,25 +1088,6 @@ function drawBattery() {
         r.innerHTML = `<span>${name}</span><div class="track"><div class="bar fill-x ${combo ? "hatch" : ""}" style="width:${v / 33 * 100}%;--d:${.3 + i * .06}s"></div></div><b>${combo ? "+" : ""}${v} %</b>`;
         box.appendChild(r);
     });
-}
-
-/* ===========================================
-   GRÁFICO · curva emocional del UX Journey
-   =========================================== */
-function drawJourney() {
-    const W = 1680, H = 300, n = 7, colW = (W - 36) / n;
-    const x = i => i * (colW + 6) + colW / 2;
-    const y = v => H - 20 - v / 100 * (H - 50);
-    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Curva emocional del recorrido: hoy frente a DISA GO (ilustrativa)" });
-    for (let i = 0; i < n; i++) el("line", { x1: x(i), x2: x(i), y1: 0, y2: H, stroke: "rgba(255,255,255,.1)", "stroke-width": 2, "stroke-dasharray": "4 8" }, svg);
-    el("polyline", { points: JOURNEY_TODAY.map((v, i) => `${x(i)},${y(v)}`).join(" "), fill: "none", stroke: "#8fa3ba", "stroke-width": 5, "stroke-dasharray": "14 10", "stroke-linecap": "round" }, svg);
-    JOURNEY_TODAY.forEach((v, i) => el("circle", { cx: x(i), cy: y(v), r: 9, fill: "#8fa3ba", stroke: "#0A2543", "stroke-width": 3 }, svg));
-    el("polyline", { points: JOURNEY_GO.map((v, i) => `${x(i)},${y(v)}`).join(" "), fill: "none", stroke: "#FDC528", "stroke-width": 7, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
-    JOURNEY_GO.forEach((v, i) => el("circle", { cx: x(i), cy: y(v), r: i === 5 ? 18 : 12, fill: "#FDC528", stroke: "#0A2543", "stroke-width": 4 }, svg));
-    // Anotaciones: valle de hoy y pico con DISA GO
-    el("text", { x: x(3) + 22, y: y(JOURNEY_TODAY[3]) + 8, fill: "#c9d5e3", "font-size": 22, "font-weight": 600 }, svg).textContent = "Caja y cola";
-    el("text", { x: x(5), y: y(JOURNEY_GO[5]) - 30, "text-anchor": "middle", fill: "#FDC528", "font-size": 24, "font-weight": 700 }, svg).textContent = "Crew a tope";
-    document.getElementById("chartJourney").appendChild(svg);
 }
 
 /* ===========================================
@@ -1186,8 +1116,7 @@ class SlidePresentation {
             f.className = "foot";
             const cells = Array.from({ length: n }, (_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("");
             f.innerHTML = `<div class="prog"><span class="cells">${cells}</span><span class="num">${String(i + 1).padStart(2, "0")}/${n}</span></div>
-                <div class="src">${s.dataset.source || ""}</div>
-                <div class="qr"><span>Probad el MVP<br><b style="color:#fff">disa-go-mvp.vercel.app</b></span><img src="assets/qr-mvp.png" alt="QR"></div>`;
+                <div class="src">${s.dataset.source || ""}</div>`;
             s.appendChild(f);
         });
     }
@@ -1305,7 +1234,7 @@ class SlidePresentation {
    =========================================== */
 const editor = {
     isActive: false,
-    sel: ".title, .lead, .claim, .cap, .chip, .dd .t, .totem .lab, .qf div, .doors .row5 div, .rules div, .goal p, .goal h5, .priv div, .quote, .hitos .row4 div, .stages div, .fr .ask, .fr .ans, .ph p, .ph h5, .kpi .k4 div, .col li, .trust .t, .loop span, .thanks, .say, .kpi p, .erow .lab, .erow .dec, .ph .tag",
+    sel: ".title, .lead, .claim, .cap, .chip, .dd .t, .totem .lab, .qf div, .doors .row5 div, .rules div, .goal p, .goal h5, .priv div, .quote, .hitos .row4 div, .fr .ask, .fr .ans, .ph p, .ph h5, .kpi .k4 div, .col li, .trust .t, .loop span, .thanks, .say, .kpi p, .erow .lab, .erow .dec, .ph .tag",
     toggleEditMode() {
         this.isActive = !this.isActive;
         document.body.classList.toggle("editing", this.isActive);
@@ -1315,7 +1244,7 @@ const editor = {
     save() {
         const clone = document.documentElement.cloneNode(true);
         clone.querySelectorAll("[contenteditable]").forEach(n => n.removeAttribute("contenteditable"));
-        clone.querySelectorAll(".foot, #chartJourney svg, #batteryBars .br").forEach(n => n.remove());
+        clone.querySelectorAll(".foot, #batteryBars .br").forEach(n => n.remove());
         clone.querySelector("body").classList.remove("editing");
         const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: "text/html" });
         const a = document.createElement("a");
@@ -1393,7 +1322,6 @@ document.addEventListener("keydown", e => {
    ARRANQUE
    =========================================== */
 drawBattery();
-drawJourney();
 window.deck = new SlidePresentation();
 </script>
 </body>
