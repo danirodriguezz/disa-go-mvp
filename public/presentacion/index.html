@@ -678,6 +678,32 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(253, 197, 40, .
     .slide::before { display: none !important; }
     .s-video { background: #000 !important; }
 }
+/* ===========================================
+   PILOTO · ¿cómo sabríais si funciona? (s-chk)
+   =========================================== */
+/* ---------- Extra: ¿Cómo sabríais si funciona? ---------- */
+.s-chk .line { position: absolute; left: 300px; right: 300px; top: 400px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--b2), var(--y)); }
+.s-chk .cps { position: absolute; left: var(--pad); top: 270px; width: 1680px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.s-chk .cp { background: #fff; color: var(--ink); border-radius: 24px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.4); position: relative; }
+.s-chk .cp .hd { display: flex; align-items: center; gap: 18px; padding: 18px 24px; background: linear-gradient(135deg, var(--b), var(--b2)); color: #fff; }
+.s-chk .cp.dec .hd { background: var(--y); color: var(--navy); }
+.s-chk .cp .hd .led { font-size: 52px; padding: 4px 14px 1px; }
+.s-chk .cp .hd h5 { font: 800 italic 40px/1 var(--font-display); }
+.s-chk .cp .hd small { display: block; font: 700 15px var(--font-body); letter-spacing: .16em; opacity: .85; margin-bottom: 4px; font-style: normal; }
+.s-chk .cp .bd { padding: 16px 24px 20px; display: flex; flex-direction: column; gap: 10px; }
+.s-chk .cp .bd div { font: 500 21px/1.35 var(--font-body); color: #3c4a5c; }
+.s-chk .cp .bd div span { display: block; font: 700 14px var(--font-body); letter-spacing: .16em; color: var(--disa); margin-bottom: 2px; }
+.s-chk .cp .bd div.ko span { color: #c0392b; }
+.s-chk .out { position: absolute; left: var(--pad); top: 610px; width: 1680px; }
+.s-chk .out .r3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.s-chk .out .o { border-radius: 18px; padding: 16px 22px; display: grid; grid-template-columns: 54px 1fr; gap: 16px; align-items: center; background: var(--card); border: 2px solid var(--line); font: 500 20px/1.3 var(--font-body); color: var(--soft); }
+.s-chk .out .o b { display: block; font: 800 italic 32px/1 var(--font-display); color: #fff; margin-bottom: 4px; }
+.s-chk .out .o .dot { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font: 800 28px var(--font-display); color: #fff; }
+.s-chk .out .o.g .dot { background: #23955A; } .s-chk .out .o.a .dot { background: var(--y); color: var(--navy); } .s-chk .out .o.r .dot { background: #E2603F; }
+.s-chk .out .o.g { border-color: rgba(111,211,155,.5); }
+.s-chk .rigor { position: absolute; left: var(--pad); top: 830px; width: 1680px; display: flex; gap: 24px; align-items: center; padding: 18px 24px; border-radius: 18px; border: 2px solid var(--y); background: rgba(253,197,40,.08); }
+.s-chk .rigor .t { font: 500 22px/1.35 var(--font-body); color: var(--soft); }
+.s-chk .rigor .t b { color: #fff; }
 </style>
 </head>
 <body>
@@ -1017,6 +1043,30 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(253, 197, 40, .
         <div class="rc reveal" style="--d:.48s"><div class="top"><span class="led">5</span><h5>Más trabajo en la estación</h5></div><p class="q">«¿Y el personal qué tiene que hacer?»</p><ul><li>El pago ya existe: <b>Pago móvil</b> de Mi Energía DISA</li><li>Las recompensas se canjean con <b>un QR</b>, como los cupones que ya tenéis</li><li>Fase 1 <b>sin obras ni TPV nuevo</b></li></ul><div class="tags"><span class="tg mvp">Ya en el MVP</span></div></div>
         <div class="rc reveal" style="--d:.55s"><div class="top"><span class="led">6</span><h5>La marca en la península</h5></div><p class="q">Fuera de Canarias, las estaciones son Shell</p><ul><li>La mecánica (batería, racha, Crew) <b>no depende de la marca</b></li><li>DISA GO en Canarias; en la península, <b>con la marca que acordéis con Shell</b></li></ul><div class="tags"><span class="tg f2">Fase 2</span></div></div>
     </div>
+</section>
+
+<!-- =====================================================
+     13d-bis · ¿CÓMO SABRÍAIS SI FUNCIONA? (revisiones S4 · S8 · S12)
+     ===================================================== -->
+<section class="slide s-chk" data-source="Propuesta del equipo · Criterios de decisión acordados con DISA antes de lanzar el piloto · Umbral de +1,2 visitas: ver «Viabilidad · los números»"
+    data-speaker="Ponente" data-time="30">
+    <div class="reveal eyebrow" style="--d:0.08s">El piloto · cómo se decide</div>
+    <h2 class="reveal title" style="--d:0.16s">¿Cómo sabríais si funciona? <em>Lo pactamos hoy.</em></h2>
+    <div class="line"></div>
+    <div class="reveal cps" style="--d:0.24s">
+        <div class="reveal cp" style="--d:0.32s"><div class="hd"><span class="led">S4</span><div><small>SEMANA 4</small><h5>¿Arranca?</h5></div></div><div class="bd"><div><span>MIRAMOS</span>Jóvenes activos, Crews formadas y trampas detectadas</div><div class="ko"><span>SI FALLA</span>Cambiamos la captación o endurecemos las reglas</div></div></div>
+        <div class="reveal cp" style="--d:0.40s"><div class="hd"><span class="led">S8</span><div><small>SEMANA 8</small><h5>¿Engancha?</h5></div></div><div class="bd"><div><span>MIRAMOS</span>Racha, retorno a 30 y 60 días y visitas que pasan por tienda</div><div class="ko"><span>SI FALLA</span>Ajustamos recompensas, avisos y el combo de tienda</div></div></div>
+        <div class="reveal cp dec" style="--d:0.48s"><div class="hd"><span class="led">S12</span><div><small>SEMANA 12 · DECISIÓN</small><h5>¿Vuelven más?</h5></div></div><div class="bd"><div><span>MIRAMOS</span>Visitas extra de cada joven frente a las estaciones de control</div><div><span>DECIDE</span>La regla de parada, acordada hoy</div></div></div>
+    </div>
+    <div class="reveal out" style="--d:0.56s">
+        <div class="h4" style="font:700 18px var(--font-body);letter-spacing:.16em;color:#8fb3da;margin-bottom:12px">EN LA SEMANA 12, TRES SALIDAS POSIBLES</div>
+        <div class="reveal r3" style="--d:0.64s">
+            <div class="o g"><span class="dot">✓</span><div><b>Seguir y ampliar</b>+1,2 visitas extra o más: a todo Canarias</div></div>
+            <div class="o a"><span class="dot">~</span><div><b>Ajustar</b>Mejor que control, pero por debajo: cambiamos recompensas</div></div>
+            <div class="o r"><span class="dot">✕</span><div><b>Parar</b>Sin diferencia con control: lo cerramos y sabéis por qué</div></div>
+        </div>
+    </div>
+    <div class="reveal rigor" style="--d:0.72s"><span class="led sm">RED</span><div class="t"><b>Medimos a cada joven en toda la red, no por estación.</b> Una visita que solo cambia de una DISA a otra no cuenta como nueva.</div></div>
 </section>
 
 <!-- =====================================================
