@@ -355,9 +355,22 @@ svg text { font-family: var(--font-body); }
 /* ===========================================
    DIAPOSITIVA 5 · ACTO 1
    =========================================== */
-.s-a1 .left { position: absolute; left: var(--pad); top: 380px; width: 610px; display: flex; flex-direction: column; gap: 18px; }
-.s-a1 .phone { --w: 286px; top: 400px; }
-.s-a1 .cap { top: 330px; width: 300px; }
+.s-a1 .steps { position: absolute; left: var(--pad); top: 310px; width: 1250px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.s-a1 .st { display: flex; flex-direction: column; gap: 14px; padding: 24px 26px; border-radius: 22px; background: var(--card); border: 2px solid var(--line); min-height: 330px; }
+.s-a1 .st.on { background: #fff; color: var(--ink); border-color: #fff; }
+.s-a1 .st .top { display: flex; gap: 16px; align-items: center; }
+.s-a1 .st .led { font-size: 44px; padding: 4px 12px 1px; }
+.s-a1 .st h5 { font: 800 italic 34px/1 var(--font-display); color: #fff; }
+.s-a1 .st.on h5 { color: var(--navy); }
+.s-a1 .st p { font: 500 22px/1.38 var(--font-body); color: var(--soft); }
+.s-a1 .st.on p { color: #3c4a5c; }
+.s-a1 .st p b { color: #fff; font-weight: 600; }
+.s-a1 .st.on p b { color: var(--disa); }
+.s-a1 .st .tag { margin-top: auto; font: 800 italic 28px/1.1 var(--font-display); color: var(--y); }
+.s-a1 .st.on .tag { color: var(--disa); }
+.s-a1 .dds { position: absolute; left: var(--pad); top: 672px; width: 1250px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.s-a1 .phone { --w: 290px; right: 150px; top: 290px; }
+.s-a1 .cap { right: 115px; top: 910px; width: 360px; text-align: center; }
 
 /* ===========================================
    DIAPOSITIVA 6 · BATERÍA
@@ -409,6 +422,23 @@ svg text { font-family: var(--font-body); }
 .s-a3 .rk b { color: #fff; }
 .s-a3 .phone { --w: 286px; top: 380px; }
 .s-a3 .cap { top: 320px; width: 286px; }
+.s-a3 .gains { position: absolute; left: 880px; top: 330px; width: 280px; }
+
+/* Columna «Lo que gana DISA» (actos 1-3; mismo trazo que las reglas de la batería) */
+.gains { display: flex; flex-direction: column; gap: 16px; }
+.gains h4, .s-bt .rules h4 { font: 700 18px var(--font-body); letter-spacing: .16em; color: #8fb3da; }
+.gains div { font: 500 22px/1.35 var(--font-body); color: var(--soft); padding-left: 18px; border-left: 4px solid var(--y); }
+.gains div b { display: block; color: #fff; font: 800 italic 32px/1.05 var(--font-display); margin-bottom: 4px; }
+
+/* Se copia / no se copia (acto 2 · Crew) */
+.s-cr .cpy { position: absolute; left: var(--pad); top: 320px; width: 660px; display: flex; flex-direction: column; gap: 20px; }
+.s-cr .col { border-radius: 22px; padding: 20px 22px; background: var(--card); border: 2px solid var(--line); }
+.s-cr .col.mid { background: #fff; color: var(--ink); border-color: #fff; }
+.s-cr .col h5 { font: 800 italic 34px/1 var(--font-display); margin-bottom: 12px; color: #fff; }
+.s-cr .col.mid h5 { color: var(--disa); }
+.s-cr .col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.s-cr .col li { font: 500 21px/1.3 var(--font-body); color: var(--soft); padding: 8px 12px; border-radius: 10px; background: rgba(255, 255, 255, .05); }
+.s-cr .col.mid li { color: var(--ink); background: #eef3fa; }
 
 /* ===========================================
    DIAPOSITIVA 10 · FEEDBACK
@@ -757,30 +787,33 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(253, 197, 40, .
      5 · ACTO 1 · ELEGIR DISA
      ===================================================== -->
 <section class="slide s-a1" data-source="Capturas del MVP · disa-go-mvp.vercel.app · 49 %: Vontier Loyalty Survey, ene. 2026, p. 7 (53 conductores Gen Z, EE. UU.)"
-    data-speaker="Ponente" data-time="45">
+    data-speaker="Ponente" data-time="55"
+    data-cues="Captar sin campañas|Los usuarios traen a sus amigos|Pago móvil que ya tenéis: sin obras|Puntos intactos"
+    data-notes="En el vídeo habéis visto el año de Lucía. No os lo voy a volver a contar: os voy a contar qué gana DISA en cada momento. Son cuatro ventajas. La primera: captar sin campañas. Lucía no llega por un anuncio, llega porque una amiga la invita a su Crew. Cada joven que entra en DISA GO trae a sus amigos: la captación la hacen los propios usuarios. Y cuando llega no le pedimos nada nuevo: la app detecta la estación, paga en el surtidor con el Pago móvil que ya tenéis y se va. Para vosotros, ni obras ni TPV nuevo, y el programa de puntos no se toca. Lo que ya funciona sigue igual: solo le añadimos una razón para volver.">
     <div class="eyebrow reveal">Acto 1 de 3 <span class="acts"><span class="on">Elegir DISA</span><span>Volver</span><span>Seguir conectada</span></span></div>
-    <h2 class="title reveal" style="--d:.1s">Una amiga la invita. <em>Reposta y se va sin pasar por caja.</em></h2>
-    <div class="left">
-        <div class="chips reveal" style="--d:.2s"><span class="chip">01 · Onboarding en 3 pasos</span><span class="chip">02 · Estación y matrícula</span><span class="chip">03 · Pago en el surtidor</span></div>
-        <div class="dd reveal" style="--d:.35s"><span class="led sm">49 %</span><div class="t"><b>Quiere pagar más rápido</b><i>Decisión:</i> el Pago móvil que ya existe se conecta a la batería: pagar en el surtidor suma. (Vontier, ene. 2026)</div></div>
-        <div class="dd reveal" style="--d:.45s"><span class="led sm">2</span><div class="t"><b>Pasos en vez de 4</b>Low-cost: repostar, ir a caja, cola y pagar. <i>DISA GO: repostar e irse.</i></div></div>
-        <div class="dd reveal" style="--d:.55s"><span class="led sm">+17</span><div class="t"><b>Puntos de siempre</b>Los puntos y la batería, en el mismo recibo. <i>No tocamos el programa de puntos.</i></div></div>
+    <h2 class="title reveal" style="--d:.1s">Captar sin campañas. <em>Cada joven trae a sus amigos.</em></h2>
+    <div class="steps">
+        <div class="st on reveal" style="--d:.2s"><div class="top"><span class="led">01</span><h5>Le invita su Crew</h5></div><p>Un amigo le manda un enlace por WhatsApp: <b>«Nos faltas tú para llegar a 3»</b>.</p><div class="tag">Captan los propios usuarios</div></div>
+        <div class="st reveal" style="--d:.3s"><div class="top"><span class="led">02</span><h5>Llega a una DISA</h5></div><p>La app detecta la estación y la matrícula, si la ha dado. <b>Sin TPV nuevo ni obras.</b></p><div class="tag">Fase 1: solo software</div></div>
+        <div class="st reveal" style="--d:.4s"><div class="top"><span class="led">03</span><h5>Paga en el surtidor</h5></div><p>Con el <b>Pago móvil que ya tenéis</b>. Repostar e irse: 2 pasos en vez de los 4 de la low-cost.</p><div class="tag">Sin caja y sin cola</div></div>
     </div>
-    <p class="cap reveal" style="left:780px;--d:.3s"><b>Día 0</b>«Nos faltas tú para llegar a 3»</p>
-    <figure class="phone reveal" style="left:780px;--d:.3s"><img src="assets/capturas/01-whatsapp-invitacion.jpg" alt="WhatsApp de Marta invitando a Lucía a su Crew"></figure>
-    <p class="cap reveal" style="left:1120px;--d:.45s"><b>Día 2 · Llega</b>Estación y matrícula detectadas</p>
-    <figure class="phone reveal" style="left:1120px;--d:.45s"><img src="assets/capturas/05-estacion-detectada.jpg" alt="Estación detectada en DISA Alcaravaneras"></figure>
-    <p class="cap reveal" style="left:1460px;--d:.6s"><b>Se va</b>Sin caja · batería al 67 %</p>
-    <figure class="phone reveal" style="left:1460px;--d:.6s"><img src="assets/capturas/07-pago-sin-caja.jpg" alt="Pago completado sin pasar por caja"></figure>
+    <div class="dds">
+        <div class="dd reveal" style="--d:.5s"><span class="led sm">49 %</span><div class="t"><b>Quiere pagar más rápido</b>Por eso pagar en el surtidor <i>suma a la batería.</i></div></div>
+        <div class="dd reveal" style="--d:.6s"><span class="led sm">+17</span><div class="t"><b>Puntos de siempre</b>En el mismo recibo que la batería. <i>No tocamos el programa de puntos.</i></div></div>
+    </div>
+    <figure class="phone reveal" style="--d:.3s"><img src="assets/capturas/01-whatsapp-invitacion.jpg" alt="WhatsApp de Marta invitando a Lucía a su Crew"></figure>
+    <p class="cap reveal" style="--d:.45s"><b>Así entra Lucía</b>Una invitación, no un anuncio</p>
 </section>
 
 <!-- =====================================================
      6 · ACTO 2 · BATERÍA SEMANAL
      ===================================================== -->
 <section class="slide s-bt" data-source="Batería: valores de diseño del MVP · +33 %: NACS Daily, ago. 2025 (Rovertown, dato de proveedor) · Waylet: Repsol, mar. 2026 · Gow: Moeve, abr. 2026"
-    data-speaker="Ponente" data-time="45">
+    data-speaker="Ponente" data-time="55"
+    data-cues="Competir sin bajar precios|Puntos = gasto (se copia) · Batería = visita|70 L = 20 L|Combo: la tienda gana|Frecuencia, no ticket"
+    data-notes="La segunda: competir sin bajar precios. En precio no vamos a ganar a las low-cost, así que cambiamos lo que premiamos. Los puntos premian cuánto gastas, y eso se copia: Waylet y Gow ya lo hacen. La batería premia que vuelvas: da igual echar 20 litros que 70. Para llenarla, el joven va probando servicios: el café, el lavado, la tienda. Y el combo cesta hace que pagar en el surtidor no os vacíe la caja, sino al revés: repostar y comprar en la misma visita suma más. Para DISA, esto cambia la métrica que importa: frecuencia, no ticket.">
     <div class="eyebrow reveal">Acto 2 de 3 <span class="acts"><span>Elegir DISA</span><span class="on">Volver</span><span>Seguir conectada</span></span></div>
-    <h2 class="title reveal" style="--d:.1s">Los puntos son dinero. <em>La batería es hábito.</em></h2>
+    <h2 class="title reveal" style="--d:.1s">Competir sin bajar precios. <em>Premiamos que vuelva.</em></h2>
     <div class="bars reveal" style="--d:.2s" id="batteryBars"><h4>QUÉ LLENA LA BATERÍA DE LA SEMANA · CADA SERVICIO SUMA UNA VEZ</h4></div>
     <div class="cmp reveal" style="--d:.5s">
         <div><h5>Puntos Mi Energía DISA</h5>Miden cuánto gastas. Se acumulan y se canjean. <b style="color:#fff">Se copian: Waylet (10 M de usuarios) y Gow (más de 4 M) ya lo hacen.</b></div>
@@ -788,9 +821,10 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(253, 197, 40, .
     </div>
     <figure class="phone reveal" style="--d:.3s"><img src="assets/capturas/08-bateria-semanal.jpg" alt="Batería semanal al 67 %"></figure>
     <div class="rules">
-        <div class="reveal" style="--d:.45s"><b>70 L = 20 L</b>Gana quien viene, no quien más gasta</div>
+        <h4 class="reveal" style="--d:.4s">LO QUE GANA DISA</h4>
+        <div class="reveal" style="--d:.45s"><b>Frecuencia</b>70 L = 20 L: gana quien viene, no quien más gasta</div>
         <div class="reveal" style="--d:.55s"><b>+33 % Gen Z activa</b>en apps con retos semanales (Rovertown, vía NACS, 2025)</div>
-        <div class="reveal" style="--d:.65s"><b>Combo cesta +10 %</b>Repostar y comprar en tienda en la misma visita</div>
+        <div class="reveal" style="--d:.65s"><b>Tienda +10 %</b>Combo cesta: repostar y comprar en la misma visita</div>
         <div class="reveal" style="--d:.75s"><span class="chip">04 · Batería semanal</span></div>
     </div>
 </section>
@@ -798,15 +832,19 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(253, 197, 40, .
 <!-- =====================================================
      7 · ACTO 2 · DISA CREW
      ===================================================== -->
-<section class="slide s-cr" data-source="Interacción, 66 % de los motivos de uso de redes (IAB Spain y Elogia, 2025) · Recompensas: valores de diseño"
-    data-speaker="Ponente" data-time="45">
+<section class="slide s-cr" data-source="Interacción, 66 % de los motivos de uso de redes (IAB Spain y Elogia, 2025) · Waylet: Repsol, mar. 2026 · Gow: Moeve, abr. 2026 · Recompensas: valores de diseño"
+    data-speaker="Ponente" data-time="50"
+    data-cues="Retención que no se copia|Precio y puntos se copian; la Crew no|Nadie se queda fuera: café = repostaje|Privacidad"
+    data-notes="La tercera, y para mí la más potente: una retención que la competencia no puede copiar. Un descuento, unos puntos o un precio se copian en una semana. Lo que no se puede copiar es que tus amigos estén aquí: Lucía podría irse a otra gasolinera, pero su Crew no se va con ella. Es un coste de cambio social. Y la Crew no deja a nadie fuera: quien aún no conduce llena su batería con el café. Además, lo hacemos con cuidado: tus amigos ven si has venido, nunca cuánto gastas, ni dónde, ni a qué hora. Sin rankings, grupos pequeños. Eso genera confianza, y es imprescindible con usuarios jóvenes, algunos menores.">
     <div class="eyebrow reveal">Acto 2 de 3 <span class="acts"><span>Elegir DISA</span><span class="on">Volver</span><span>Seguir conectada</span></span></div>
-    <h2 class="title reveal" style="--d:.1s">Su Crew la está esperando. <em>Nadie gana si falta uno.</em></h2>
-    <figure class="phone reveal" style="left:120px;--d:.2s"><img src="assets/capturas/10-crew-3-de-3.jpg" alt="Crew 3 de 3, meta cumplida"></figure>
-    <figure class="phone reveal" style="left:470px;top:360px;--d:.35s"><img src="assets/capturas/15-crew-a-tope.jpg" alt="Crew a tope: todos al 100 %"></figure>
+    <h2 class="title reveal" style="--d:.1s">Retención que no se copia. <em>Nadie gana si falta uno.</em></h2>
+    <div class="cpy">
+        <div class="col reveal" style="--d:.2s"><h5>Se copia</h5><ul><li>Descuentos en carburante</li><li>Puntos por litro: Waylet y Gow ya los tienen</li><li>El precio: ahí ganan las low-cost</li></ul></div>
+        <div class="col mid reveal" style="--d:.3s"><h5>No se copia</h5><ul><li>Tu Crew y sus metas de la semana</li><li>Tu racha de semanas seguidas</li><li>Tus amigos no se van contigo a otra gasolinera</li></ul></div>
+    </div>
     <div class="goals">
         <div class="goal reveal" style="--d:.3s"><span class="led">1</span><div><h5>Meta 1 · Todos pasáis</h5><p>Cada uno viene al menos una vez esa semana → <b>recompensa pequeña e igual para todos</b> (lavado exprés, café…).</p></div></div>
-        <div class="goal reveal" style="--d:.45s"><span class="led">2</span><div><h5>Meta 2 · Crew a tope</h5><p>Todos llenáis la batería al 100 % → <b>un plan con un partner</b> para toda la Crew (en el MVP, entradas de cine).</p></div></div>
+        <div class="goal reveal" style="--d:.45s"><span class="led">2</span><div><h5>Meta 2 · Crew a tope</h5><p>Todos llenáis la batería al 100 % → <b>un plan con un partner</b> para toda la Crew (en el MVP, entradas de cine). Sin coche, el café cuenta como el repostaje: <b>nadie se queda fuera</b>.</p></div></div>
         <div class="priv reveal" style="--d:.6s">
             <div class="yes"><span>✓ TUS AMIGOS VEN</span>Si has venido, tu batería y tu racha</div>
             <div class="no"><span>✕ NUNCA VEN</span>Euros, litros, compras, estación ni hora</div>
@@ -818,10 +856,12 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(253, 197, 40, .
 <!-- =====================================================
      8 · ACTO 3 · SEGUIR CONECTADA
      ===================================================== -->
-<section class="slide s-a3" data-source="Hitos y cifras de Mi año: valores de diseño del MVP · 54 %: Vontier Loyalty Survey, ene. 2026, p. 12 (146 socios de programas de fidelización, EE. UU.)"
-    data-speaker="Ponente" data-time="40">
+<section class="slide s-a3" data-source="Hitos y cifras de Mi año: valores de diseño del MVP · 54 %: Vontier Loyalty Survey, ene. 2026, p. 12 (146 socios de programas de fidelización, EE. UU.) · 1,2 visitas: modelo económico del equipo"
+    data-speaker="Ponente" data-time="55"
+    data-cues="Pensar en 2035|Racha: hábito de años|Rookie: antes del carné|Se paga sola con 1,2 visitas extra"
+    data-notes="La cuarta: pensar en 2035. La racha convierte las visitas en hábito, con premios a las 4, 12, 26 y 52 semanas y un comodín para que una mala semana no lo rompa: en el ejemplo de Lucía, 81 visitas en un año. Y con DISA Rookie llegáis antes que nadie: a quien todavía no tiene carné, el café ya le llena la batería. Cuando apruebe, DISA no será una opción más: será su gasolinera. Captar, volver, quedarse. Y cada pieza se mide: invitaciones aceptadas, visitas por semana, rachas activas y ventas en tienda. Ahora mis compañeros os enseñan los números. Spoiler: basta con 1,2 visitas más al mes para que se pague solo.">
     <div class="eyebrow reveal">Acto 3 de 3 <span class="acts"><span>Elegir DISA</span><span>Volver</span><span class="on">Seguir conectada</span></span></div>
-    <h2 class="title reveal" style="--d:.1s">Hay otra gasolinera al lado. <em>Elige DISA igual.</em></h2>
+    <h2 class="title reveal" style="--d:.1s">Clientes para 2035. <em>El hábito empieza antes del carné.</em></h2>
     <div class="left">
         <p class="quote reveal" style="--d:.2s">«Voy a la DISA, que ahí tengo la racha y a mi Crew.»<small>Lucía, un año después</small></p>
         <div class="hitos reveal" style="--d:.35s">
@@ -835,8 +875,12 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(253, 197, 40, .
         </div>
         <div class="dd reveal" style="--d:.5s"><span class="led sm">54 %</span><div class="t"><b>Quiere café o snacks gratis (70 % de la Gen Z)</b>Nayra, sin carné, entra por la cafetería y el café llena su batería. <i>DISA Rookie capta el hábito antes de que exista.</i></div></div>
     </div>
-    <p class="cap reveal" style="left:880px;--d:.3s"><b>Semana 4</b>Primer hito de racha</p>
-    <figure class="phone reveal" style="left:880px;--d:.3s"><img src="assets/capturas/11-racha-4-semanas.jpg" alt="Racha de 4 semanas"></figure>
+    <div class="gains">
+        <h4 class="reveal" style="--d:.3s">LO QUE GANA DISA</h4>
+        <div class="reveal" style="--d:.35s"><b>Hábito de años</b>52 semanas seguidas y 81 visitas en el año de Lucía</div>
+        <div class="reveal" style="--d:.45s"><b>Cantera Rookie</b>Jóvenes que eligen DISA antes de tener carné</div>
+        <div class="reveal" style="--d:.55s"><b>Se paga sola</b>con 1,2 visitas extra al mes por joven</div>
+    </div>
     <p class="cap reveal" style="left:1200px;--d:.45s"><b>Año 1</b>52 semanas · 81 visitas</p>
     <figure class="phone reveal" style="left:1200px;--d:.45s"><img src="assets/capturas/17-mi-ano.jpg" alt="Resumen Mi año"></figure>
     <p class="cap reveal" style="left:1520px;--d:.6s"><b>Nayra, 17 · Rookie</b>Aprueba y recibe su pack</p>
@@ -1234,7 +1278,7 @@ class SlidePresentation {
    =========================================== */
 const editor = {
     isActive: false,
-    sel: ".title, .lead, .claim, .cap, .chip, .dd .t, .totem .lab, .qf div, .doors .row5 div, .rules div, .goal p, .goal h5, .priv div, .quote, .hitos .row4 div, .fr .ask, .fr .ans, .ph p, .ph h5, .kpi .k4 div, .col li, .trust .t, .loop span, .thanks, .say, .kpi p, .erow .lab, .erow .dec, .ph .tag",
+    sel: ".title, .lead, .claim, .cap, .chip, .dd .t, .totem .lab, .qf div, .doors .row5 div, .rules div, .goal p, .goal h5, .priv div, .quote, .hitos .row4 div, .fr .ask, .fr .ans, .ph p, .ph h5, .kpi .k4 div, .col li, .trust .t, .loop span, .thanks, .say, .kpi p, .erow .lab, .erow .dec, .ph .tag, .st h5, .st p, .st .tag, .gains div",
     toggleEditMode() {
         this.isActive = !this.isActive;
         document.body.classList.toggle("editing", this.isActive);
